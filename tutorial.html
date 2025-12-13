@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4AT Interactive Tutorial - Delirium Assessment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            border-bottom: 2px solid #e0e0e0;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            background: #f5f5f5;
+            border: none;
+            font-size: 1em;
+            transition: all 0.3s;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .nav-tab:hover {
+            background: #e0e0e0;
+        }
+
+        .nav-tab.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .section h3 {
+            color: #764ba2;
+            margin: 15px 0 10px 0;
+            font-size: 1.2em;
+        }
+
+        .option-group {
+            margin: 15px 0;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            margin: 8px 0;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 12px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .score-display {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+            font-size: 1.3em;
+        }
+
+        .score-number {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .interpretation {
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-weight: 500;
+        }
+
+        .interpretation.low {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            color: #155724;
+        }
+
+        .interpretation.moderate {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            color: #856404;
+        }
+
+        .interpretation.high {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            color: #721c24;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 10px 5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .practice-scenario {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .practice-scenario h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>4AT Interactive Tutorial</h1>
+            <p>Learn to assess delirium with the 4 'A's Test</p>
+        </div>
+
+        <div class="content">
+            <div class="nav-tabs">
+                <button class="nav-tab active" onclick="showTab('intro')">Introduction</button>
+                <button class="nav-tab" onclick="showTab('learn')">Learn the 4AT</button>
+                <button class="nav-tab" onclick="showTab('practice')">Practice</button>
+                <button class="nav-tab" onclick="showTab('assess')">Assessment Tool</button>
+                <button class="nav-tab" onclick="showTab('reference')">Reference</button>
+            </div>
+
+            <!-- Introduction Tab -->
+            <div id="intro" class="tab-content active">
+                <div class="section">
+                    <h2>Welcome to the 4AT Tutorial</h2>
+                    <p>The <strong>4AT</strong> (4 'A's Test) is a brief screening tool designed for rapid initial assessment of delirium and cognitive impairment. It takes less than 2 minutes to complete and can be used in various healthcare settings.</p>
+
+                    <div class="info-box">
+                        <strong>What is Delirium?</strong><br>
+                        Delirium is an acute confusional state characterized by:
+                        <ul style="margin-top: 10px; margin-left: 20px;">
+                            <li>Sudden onset and fluctuating course</li>
+                            <li>Inattention</li>
+                            <li>Disorganized thinking</li>
+                            <li>Altered level of consciousness</li>
+                        </ul>
+                    </div>
+
+                    <h3>The 4 Components:</h3>
+                    <table>
+                        <tr>
+                            <th>Component</th>
+                            <th>What it Assesses</th>
+                            <th>Score Range</th>
+                        </tr>
+                        <tr>
+                            <td><strong>1. Alertness</strong></td>
+                            <td>Level of consciousness</td>
+                            <td>0-4 points</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. AMT4</strong></td>
+                            <td>Orientation and memory</td>
+                            <td>0-2 points</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Attention</strong></td>
+                            <td>Ability to focus</td>
+                            <td>0-2 points</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. Acute Change</strong></td>
+                            <td>Sudden onset/fluctuation</td>
+                            <td>0-4 points</td>
+                        </tr>
+                    </table>
+
+                    <div class="info-box">
+                        <strong>Total Score: 0-12 points</strong><br>
+                        • Score ≥4: Possible delirium ± cognitive impairment<br>
+                        • Score 1-3: Possible cognitive impairment<br>
+                        • Score 0: Delirium or severe cognitive impairment unlikely
+                    </div>
+
+                    <button class="btn" onclick="showTab('learn')">Start Learning →</button>
+                </div>
+            </div>
+
+            <!-- Learn Tab -->
+            <div id="learn" class="tab-content">
+                <div class="section">
+                    <h2>Component 1: ALERTNESS</h2>
+                    <p>Observe the patient. If asleep, attempt to wake with speech or gentle touch on shoulder.</p>
+
+                    <div class="option-group">
+                        <div class="option">
+                            <input type="radio" id="alert-normal" name="learn-alert" disabled>
+                            <label for="alert-normal">
+                                <strong>Normal (fully alert):</strong> 0 points<br>
+                                <small>Patient is awake and responsive, or wakes quickly to verbal/tactile stimulation</small>
+                            </label>
+                        </div>
+
+                        <div class="option">
+                            <input type="radio" id="alert-mild" name="learn-alert" disabled>
+                            <label for="alert-mild">
+                                <strong>Mild sleepiness for <10 seconds:</strong> 0 points<br>
+                                <small>Patient wakes but briefly dozes off during conversation</small>
+                            </label>
+                        </div>
+
+                        <div class="option">
+                            <input type="radio" id="alert-drowsy" name="learn-alert" disabled>
+                            <label for="alert-drowsy">
+                                <strong>Clearly abnormal drowsiness:</strong> 4 points<br>
+                                <small>Difficulty staying awake, dozing off repeatedly or sleeping most of the time</small>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <strong>Key Point:</strong> This component distinguishes normal alertness from abnormal states. Agitation scores 4 points, hyperalertness scores 0.
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>Component 2: AMT4 (Abbreviated Mental Test 4)</h2>
+                    <p>Ask the patient the following 4 questions:</p>
+
+                    <ol style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>Age:</strong> "How old are you?"</li>
+                        <li><strong>Date of Birth:</strong> "What is your date of birth?"</li>
+                        <li><strong>Place:</strong> "What is the name of this place/hospital?"</li>
+                        <li><strong>Current Year:</strong> "What year is it?"</li>
+                    </ol>
+
+                    <div class="option-group" style="margin-top: 15px;">
+                        <div class="option">
+                            <input type="radio" id="amt-all" name="learn-amt" disabled>
+                            <label for="amt-all">
+                                <strong>All correct:</strong> 0 points
+                            </label>
+                        </div>
+
+                        <div class="option">
+                            <input type="radio" id="amt-one" name="learn-amt" disabled>
+                            <label for="amt-one">
+                                <strong>1 error:</strong> 1 point
+                            </label>
+                        </div>
+
+                        <div class="option">
+                            <input type="radio" id="amt-two" name="learn-amt" disabled>
+                            <label for="amt-two">
+                                <strong>2 or more errors/untestable:</strong> 2 points
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="warning-box">
+                        <strong>Note:</strong> If patient is unable to answer due to drowsiness, communication issues, or agitation, score as 2 points (untestable).
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>Component 3: ATTENTION</h2>
+                    <p>Ask the patient to recite the months of the year backwards, starting from December.</p>
+
+                    <div class="info-box">
+                        <strong>Instructions to patient:</strong> "Please tell me the months of the year in backwards order, starting with December."
+                    </div>
+
+                    <div class="option-group">
+                        <div class="option">
+                            <input type="radio" id="att-perfect" name="learn-att" disabled>
+                            <label for="att-perfect">
+                                <strong>Achieves 7 months or more correctly:</strong> 0 points<br>
+                                <small>Example: Dec, Nov, Oct, Sep, Aug, Jul, Jun (or further)</small>
+                            </label>
+                        </div>
+
+                        <div class="option">
+                            <input type="radio" id="att-partial" name="learn-att" disabled>
+                            <label for="att-partial">
+                                <strong>Starts but scores less than 7 months / refuses:</strong> 1 point<br>
+                                <small>Patient attempts but makes errors or stops before 7 months</small>
+                            </label>
+                        </div>
+
+                        <div class="option">
+                            <input type="radio" id="att-unable" name="learn-att" disabled>
+                            <label for="att-unable">
+                                <strong>Untestable:</strong> 2 points<br>
+                                <small>Cannot perform due to drowsiness, agitation, or communication barriers</small>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="warning-box">
+                        <strong>Tip:</strong> Self-correction is allowed. Count the correct sequence length before any errors.
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>Component 4: ACUTE CHANGE or FLUCTUATING COURSE</h2>
+                    <p>Evidence of significant change or fluctuation in: alertness, cognition, other mental function.</p>
+
+                    <div class="info-box">
+                        This information typically comes from:
+                        <ul style="margin-top: 10px; margin-left: 20px;">
+                            <li>Speaking with family members or caregivers</li>
+                            <li>Reviewing nursing notes or medical records</li>
+                            <li>Comparing to patient's baseline function</li>
+                        </ul>
+                    </div>
+
+                    <div class="option-group">
+                        <div class="option">
+                            <input type="radio" id="change-no" name="learn-change" disabled>
+                            <label for="change-no">
+                                <strong>No:</strong> 0 points<br>
+                                <small>No acute change or fluctuation</small>
+                            </label>
+                        </div>
+
+                        <div class="option">
+                            <input type="radio" id="change-yes" name="learn-change" disabled>
+                            <label for="change-yes">
+                                <strong>Yes:</strong> 4 points<br>
+                                <small>Clear evidence of acute change from baseline AND/OR fluctuation during observation</small>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <strong>Examples of acute change:</strong>
+                        <ul style="margin-top: 10px; margin-left: 20px;">
+                            <li>Family reports patient was fine yesterday, now confused</li>
+                            <li>Patient fluctuates between drowsy and agitated</li>
+                            <li>New onset disorientation in previously oriented patient</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <button class="btn" onclick="showTab('practice')">Try Practice Scenarios →</button>
+            </div>
+
+            <!-- Practice Tab -->
+            <div id="practice" class="tab-content">
+                <div class="section">
+                    <h2>Practice Scenarios</h2>
+                    <p>Test your knowledge with these clinical scenarios. Select your answer for each component.</p>
+
+                    <div class="practice-scenario">
+                        <h4>Scenario 1: Post-operative Patient</h4>
+                        <p><strong>Clinical Picture:</strong> 78-year-old patient, day 2 post-hip surgery. Nursing staff report patient was oriented yesterday but this morning is confused. Patient is awake but keeps dozing off during assessment. When asked AMT4 questions, gets 2 wrong. Cannot complete months backwards, stops after November.</p>
+
+                        <div style="margin-top: 15px;">
+                            <p><strong>What would you score for each component?</strong></p>
+                            <button class="btn btn-secondary" onclick="toggleAnswer('scenario1-answer')">Show Answer</button>
+                            <div id="scenario1-answer" class="hidden" style="margin-top: 15px; padding: 15px; background: #f0f0f0; border-radius: 5px;">
+                                <strong>Correct Scoring:</strong><br>
+                                • <strong>Alertness:</strong> 4 points (clearly abnormal drowsiness)<br>
+                                • <strong>AMT4:</strong> 2 points (2 or more errors)<br>
+                                • <strong>Attention:</strong> 1 point (starts but <7 months)<br>
+                                • <strong>Acute Change:</strong> 4 points (yes - acute onset confusion)<br>
+                                <strong>Total: 11 points → Possible delirium</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="practice-scenario">
+                        <h4>Scenario 2: Emergency Department Patient</h4>
+                        <p><strong>Clinical Picture:</strong> 65-year-old with dementia brought in by family for chest pain. Patient is fully alert and conversant. Answers age correctly but gets year and place wrong. Unable to recite months backwards - doesn't understand the task. Family says this is the patient's baseline cognitive state for the past year, no recent change.</p>
+
+                        <div style="margin-top: 15px;">
+                            <button class="btn btn-secondary" onclick="toggleAnswer('scenario2-answer')">Show Answer</button>
+                            <div id="scenario2-answer" class="hidden" style="margin-top: 15px; padding: 15px; background: #f0f0f0; border-radius: 5px;">
+                                <strong>Correct Scoring:</strong><br>
+                                • <strong>Alertness:</strong> 0 points (normal/fully alert)<br>
+                                • <strong>AMT4:</strong> 2 points (2 or more errors)<br>
+                                • <strong>Attention:</strong> 2 points (untestable)<br>
+                                • <strong>Acute Change:</strong> 0 points (no - chronic condition, no acute change)<br>
+                                <strong>Total: 4 points → Possible cognitive impairment (but NOT delirium due to no acute change)</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="practice-scenario">
+                        <h4>Scenario 3: ICU Patient</h4>
+                        <p><strong>Clinical Picture:</strong> 55-year-old in ICU with sepsis. Patient is agitated, pulling at IV lines. Cannot engage with AMT4 questions due to agitation. Unable to complete attention test. Nurse reports patient was calm and appropriate 4 hours ago, now agitated and confused.</p>
+
+                        <div style="margin-top: 15px;">
+                            <button class="btn btn-secondary" onclick="toggleAnswer('scenario3-answer')">Show Answer</button>
+                            <div id="scenario3-answer" class="hidden" style="margin-top: 15px; padding: 15px; background: #f0f0f0; border-radius: 5px;">
+                                <strong>Correct Scoring:</strong><br>
+                                • <strong>Alertness:</strong> 4 points (agitated state)<br>
+                                • <strong>AMT4:</strong> 2 points (untestable)<br>
+                                • <strong>Attention:</strong> 2 points (untestable)<br>
+                                • <strong>Acute Change:</strong> 4 points (yes - fluctuation documented)<br>
+                                <strong>Total: 12 points → Highly suggestive of delirium</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="practice-scenario">
+                        <h4>Scenario 4: Medical Ward Patient</h4>
+                        <p><strong>Clinical Picture:</strong> 82-year-old admitted for pneumonia. Patient is awake and alert. Correctly answers all AMT4 questions. Successfully recites months backwards to May (8 months). No reported change in mental status from baseline.</p>
+
+                        <div style="margin-top: 15px;">
+                            <button class="btn btn-secondary" onclick="toggleAnswer('scenario4-answer')">Show Answer</button>
+                            <div id="scenario4-answer" class="hidden" style="margin-top: 15px; padding: 15px; background: #f0f0f0; border-radius: 5px;">
+                                <strong>Correct Scoring:</strong><br>
+                                • <strong>Alertness:</strong> 0 points (normal/fully alert)<br>
+                                • <strong>AMT4:</strong> 0 points (all correct)<br>
+                                • <strong>Attention:</strong> 0 points (≥7 months correct)<br>
+                                • <strong>Acute Change:</strong> 0 points (no change)<br>
+                                <strong>Total: 0 points → Delirium unlikely</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn" onclick="showTab('assess')">Use Assessment Tool →</button>
+            </div>
+
+            <!-- Assessment Tool Tab -->
+            <div id="assess" class="tab-content">
+                <div class="section">
+                    <h2>4AT Assessment Tool</h2>
+                    <p>Use this interactive tool to score a patient assessment.</p>
+
+                    <div class="progress-bar">
+                        <div id="progress" class="progress-fill" style="width: 0%"></div>
+                    </div>
+
+                    <h3>1. ALERTNESS</h3>
+                    <div class="option-group">
+                        <div class="option" onclick="selectOption('alertness', 0)">
+                            <input type="radio" id="alert-0" name="alertness" value="0">
+                            <label for="alert-0">Normal (fully alert, but not agitated) or Mild sleepiness <10 seconds = <strong>0 points</strong></label>
+                        </div>
+
+                        <div class="option" onclick="selectOption('alertness', 4)">
+                            <input type="radio" id="alert-4" name="alertness" value="4">
+                            <label for="alert-4">Clearly abnormal, sleepy, difficult to rouse OR Agitated, hyperalert = <strong>4 points</strong></label>
+                        </div>
+                    </div>
+
+                    <h3>2. AMT4</h3>
+                    <p><small>Ask: Age, Date of birth, Place (name of hospital/building), Current year</small></p>
+                    <div class="option-group">
+                        <div class="option" onclick="selectOption('amt4', 0)">
+                            <input type="radio" id="amt-0" name="amt4" value="0">
+                            <label for="amt-0">No mistakes = <strong>0 points</strong></label>
+                        </div>
+
+                        <div class="option" onclick="selectOption('amt4', 1)">
+                            <input type="radio" id="amt-1" name="amt4" value="1">
+                            <label for="amt-1">1 mistake = <strong>1 point</strong></label>
+                        </div>
+
+                        <div class="option" onclick="selectOption('amt4', 2)">
+                            <input type="radio" id="amt-2" name="amt4" value="2">
+                            <label for="amt-2">2 or more mistakes or untestable = <strong>2 points</strong></label>
+                        </div>
+                    </div>
+
+                    <h3>3. ATTENTION</h3>
+                    <p><small>Months of year backwards from December</small></p>
+                    <div class="option-group">
+                        <div class="option" onclick="selectOption('attention', 0)">
+                            <input type="radio" id="att-0" name="attention" value="0">
+                            <label for="att-0">Achieves 7 months or more correctly = <strong>0 points</strong></label>
+                        </div>
+
+                        <div class="option" onclick="selectOption('attention', 1)">
+                            <input type="radio" id="att-1" name="attention" value="1">
+                            <label for="att-1">Starts but scores less than 7 months / refuses to start = <strong>1 point</strong></label>
+                        </div>
+
+                        <div class="option" onclick="selectOption('attention', 2)">
+                            <input type="radio" id="att-2" name="attention" value="2">
+                            <label for="att-2">Untestable (cannot start due to drowsiness, inattention, etc.) = <strong>2 points</strong></label>
+                        </div>
+                    </div>
+
+                    <h3>4. ACUTE CHANGE or FLUCTUATING COURSE</h3>
+                    <p><small>Evidence of significant change or fluctuation in alertness, cognition, other mental function</small></p>
+                    <div class="option-group">
+                        <div class="option" onclick="selectOption('change', 0)">
+                            <input type="radio" id="change-0" name="change" value="0">
+                            <label for="change-0">No = <strong>0 points</strong></label>
+                        </div>
+
+                        <div class="option" onclick="selectOption('change', 4)">
+                            <input type="radio" id="change-4" name="change" value="4">
+                            <label for="change-4">Yes = <strong>4 points</strong></label>
+                        </div>
+                    </div>
+
+                    <div class="score-display">
+                        <div>Total 4AT Score</div>
+                        <div class="score-number" id="total-score">0</div>
+                        <div>out of 12</div>
+                    </div>
+
+                    <div id="interpretation"></div>
+
+                    <button class="btn" onclick="resetAssessment()">Reset Assessment</button>
+                </div>
+            </div>
+
+            <!-- Reference Tab -->
+            <div id="reference" class="tab-content">
+                <div class="section">
+                    <h2>Quick Reference Guide</h2>
+
+                    <h3>Scoring Summary</h3>
+                    <table>
+                        <tr>
+                            <th>Component</th>
+                            <th>Scoring</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Alertness</strong></td>
+                            <td>Normal = 0 | Abnormal = 4</td>
+                        </tr>
+                        <tr>
+                            <td><strong>AMT4</strong></td>
+                            <td>No errors = 0 | 1 error = 1 | ≥2 errors = 2</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Attention</strong></td>
+                            <td>≥7 months = 0 | <7 months = 1 | Untestable = 2</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Acute Change</strong></td>
+                            <td>No = 0 | Yes = 4</td>
+                        </tr>
+                    </table>
+
+                    <h3>Interpretation</h3>
+                    <div class="interpretation high">
+                        <strong>Score ≥4:</strong> Possible delirium ± cognitive impairment<br>
+                        → Further assessment and investigation recommended
+                    </div>
+
+                    <div class="interpretation moderate">
+                        <strong>Score 1-3:</strong> Possible cognitive impairment<br>
+                        → Consider cognitive assessment and clinical correlation
+                    </div>
+
+                    <div class="interpretation low">
+                        <strong>Score 0:</strong> Delirium or severe cognitive impairment unlikely<br>
+                        → Continue routine care, reassess if concerns arise
+                    </div>
+
+                    <h3>Key Points to Remember</h3>
+                    <div class="info-box">
+                        <ul style="margin-left: 20px;">
+                            <li>Takes <2 minutes to complete</li>
+                            <li>Can be performed by any trained healthcare professional</li>
+                            <li>Validated for use in hospital and care home settings</li>
+                            <li>Does NOT diagnose delirium - it's a screening tool</li>
+                            <li>Positive screen requires clinical evaluation</li>
+                            <li>"Untestable" usually scores maximum points for that component</li>
+                            <li>Acute change is crucial for delirium diagnosis</li>
+                        </ul>
+                    </div>
+
+                    <h3>Clinical Pearls</h3>
+                    <div class="warning-box">
+                        <strong>Important Considerations:</strong>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li><strong>Agitation = 4 points</strong> for alertness (not hyperalertness without agitation)</li>
+                            <li><strong>Chronic confusion without acute change</strong> does not = delirium</li>
+                            <li><strong>Serial assessments</strong> can help detect fluctuation</li>
+                            <li><strong>Collateral history</strong> is essential for acute change component</li>
+                            <li><strong>False negatives</strong> can occur in hypoactive delirium</li>
+                        </ul>
+                    </div>
+
+                    <h3>Further Resources</h3>
+                    <div class="info-box">
+                        <strong>The 4AT is freely available at:</strong> www.the4at.com<br><br>
+                        <strong>Citation:</strong> MacLullich AMJ, et al. (2014). 4AT Rapid Clinical Test For Delirium<br><br>
+                        <strong>Validation studies:</strong> Multiple international validation studies support its use in acute hospital settings, care homes, and emergency departments.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let scores = {
+            alertness: null,
+            amt4: null,
+            attention: null,
+            change: null
+        };
+
+        function showTab(tabName) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            // Remove active from all nav tabs
+            const navTabs = document.querySelectorAll('.nav-tab');
+            navTabs.forEach(tab => tab.classList.remove('active'));
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+
+            // Highlight active nav tab
+            event.target.classList.add('active');
+        }
+
+        function selectOption(component, value) {
+            scores[component] = value;
+
+            // Update radio button
+            const radio = document.querySelector(`input[name="${component}"][value="${value}"]`);
+            if (radio) radio.checked = true;
+
+            calculateScore();
+            updateProgress();
+        }
+
+        function calculateScore() {
+            let total = 0;
+            let allSelected = true;
+
+            for (let key in scores) {
+                if (scores[key] === null) {
+                    allSelected = false;
+                } else {
+                    total += scores[key];
+                }
+            }
+
+            document.getElementById('total-score').textContent = total;
+
+            if (allSelected) {
+                showInterpretation(total);
+            } else {
+                document.getElementById('interpretation').innerHTML = '';
+            }
+        }
+
+        function showInterpretation(score) {
+            let interpretation = '';
+
+            if (score >= 4) {
+                interpretation = `
+                    <div class="interpretation high">
+                        <strong>POSSIBLE DELIRIUM ± COGNITIVE IMPAIRMENT</strong><br>
+                        A score of ${score} suggests possible delirium and/or moderate to severe cognitive impairment.<br><br>
+                        <strong>Recommended Actions:</strong>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Perform full clinical assessment for delirium</li>
+                            <li>Identify and treat underlying causes</li>
+                            <li>Review medications</li>
+                            <li>Implement delirium prevention strategies</li>
+                            <li>Consider specialist referral if appropriate</li>
+                        </ul>
+                    </div>
+                `;
+            } else if (score >= 1) {
+                interpretation = `
+                    <div class="interpretation moderate">
+                        <strong>POSSIBLE COGNITIVE IMPAIRMENT</strong><br>
+                        A score of ${score} suggests possible cognitive impairment.<br><br>
+                        <strong>Recommended Actions:</strong>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Consider more detailed cognitive assessment</li>
+                            <li>Monitor for development of delirium</li>
+                            <li>Review clinical context and risk factors</li>
+                            <li>Document baseline cognitive state</li>
+                        </ul>
+                    </div>
+                `;
+            } else {
+                interpretation = `
+                    <div class="interpretation low">
+                        <strong>DELIRIUM OR SEVERE COGNITIVE IMPAIRMENT UNLIKELY</strong><br>
+                        A score of ${score} suggests delirium is unlikely at this time.<br><br>
+                        <strong>Recommended Actions:</strong>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Continue routine care</li>
+                            <li>Reassess if clinical concerns arise</li>
+                            <li>Implement delirium prevention measures if at risk</li>
+                        </ul>
+                    </div>
+                `;
+            }
+
+            document.getElementById('interpretation').innerHTML = interpretation;
+        }
+
+        function updateProgress() {
+            let completed = 0;
+            for (let key in scores) {
+                if (scores[key] !== null) completed++;
+            }
+            const percentage = (completed / 4) * 100;
+            document.getElementById('progress').style.width = percentage + '%';
+        }
+
+        function resetAssessment() {
+            scores = {
+                alertness: null,
+                amt4: null,
+                attention: null,
+                change: null
+            };
+
+            // Uncheck all radio buttons
+            const radios = document.querySelectorAll('input[type="radio"]');
+            radios.forEach(radio => radio.checked = false);
+
+            document.getElementById('total-score').textContent = '0';
+            document.getElementById('interpretation').innerHTML = '';
+            updateProgress();
+        }
+
+        function toggleAnswer(id) {
+            const element = document.getElementById(id);
+            element.classList.toggle('hidden');
+
+            const button = event.target;
+            if (element.classList.contains('hidden')) {
+                button.textContent = 'Show Answer';
+            } else {
+                button.textContent = 'Hide Answer';
+            }
+        }
+    </script>
+</body>
+</html>
