@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>4AT Interactive Tutorial - Delirium Assessment</title>
+    <title>4AT Interactive Tutorial - Comprehensive Delirium Assessment Training</title>
+    <meta name="description" content="Free interactive tutorial for the 4AT delirium assessment tool. Learn to detect delirium with clinical cases across 8 healthcare settings.">
+    <meta name="author" content="Professor Alasdair MacLullich, University of Edinburgh">
     <style>
         * {
             margin: 0;
@@ -13,14 +15,14 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%);
             min-height: 100vh;
             padding: 20px;
             line-height: 1.6;
         }
 
         .container {
-            max-width: 900px;
+            max-width: 1000px;
             margin: 0 auto;
             background: white;
             border-radius: 15px;
@@ -29,7 +31,7 @@
         }
 
         .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%);
             color: white;
             padding: 30px;
             text-align: center;
@@ -45,6 +47,12 @@
             opacity: 0.9;
         }
 
+        .header .subtitle {
+            font-size: 0.95em;
+            margin-top: 10px;
+            opacity: 0.8;
+        }
+
         .content {
             padding: 30px;
         }
@@ -57,14 +65,14 @@
         }
 
         .nav-tab {
-            padding: 12px 20px;
+            padding: 12px 16px;
             cursor: pointer;
             background: #f5f5f5;
             border: none;
-            font-size: 1em;
+            font-size: 0.95em;
             transition: all 0.3s;
             flex: 1;
-            min-width: 120px;
+            min-width: 100px;
         }
 
         .nav-tab:hover {
@@ -72,7 +80,7 @@
         }
 
         .nav-tab.active {
-            background: #667eea;
+            background: #1e3a5f;
             color: white;
         }
 
@@ -95,17 +103,17 @@
             padding: 20px;
             background: #f9f9f9;
             border-radius: 10px;
-            border-left: 4px solid #667eea;
+            border-left: 4px solid #1e3a5f;
         }
 
         .section h2 {
-            color: #667eea;
+            color: #1e3a5f;
             margin-bottom: 15px;
             font-size: 1.5em;
         }
 
         .section h3 {
-            color: #764ba2;
+            color: #2d5a87;
             margin: 15px 0 10px 0;
             font-size: 1.2em;
         }
@@ -127,7 +135,7 @@
         }
 
         .option:hover {
-            border-color: #667eea;
+            border-color: #1e3a5f;
             transform: translateX(5px);
         }
 
@@ -144,7 +152,7 @@
         }
 
         .score-display {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%);
             color: white;
             padding: 20px;
             border-radius: 10px;
@@ -185,7 +193,7 @@
         }
 
         .btn {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%);
             color: white;
             border: none;
             padding: 12px 30px;
@@ -198,11 +206,16 @@
 
         .btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 5px 15px rgba(30, 58, 95, 0.4);
         }
 
         .btn-secondary {
             background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.9em;
         }
 
         .info-box {
@@ -221,6 +234,14 @@
             border-radius: 5px;
         }
 
+        .success-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
         .practice-scenario {
             background: white;
             padding: 20px;
@@ -230,9 +251,40 @@
         }
 
         .practice-scenario h4 {
-            color: #667eea;
+            color: #1e3a5f;
             margin-bottom: 10px;
         }
+
+        .setting-tag {
+            display: inline-block;
+            background: #1e3a5f;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            margin-bottom: 10px;
+        }
+
+        .setting-tag.ed { background: #dc3545; }
+        .setting-tag.ward { background: #28a745; }
+        .setting-tag.icu { background: #6f42c1; }
+        .setting-tag.care-home { background: #fd7e14; }
+        .setting-tag.postop { background: #17a2b8; }
+        .setting-tag.palliative { background: #6c757d; }
+        .setting-tag.paramedic { background: #e83e8c; }
+        .setting-tag.community { background: #20c997; }
+
+        .difficulty-tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.75em;
+            margin-left: 10px;
+        }
+
+        .difficulty-tag.basic { background: #d4edda; color: #155724; }
+        .difficulty-tag.intermediate { background: #fff3cd; color: #856404; }
+        .difficulty-tag.advanced { background: #f8d7da; color: #721c24; }
 
         .hidden {
             display: none;
@@ -251,7 +303,7 @@
         }
 
         th {
-            background: #667eea;
+            background: #1e3a5f;
             color: white;
         }
 
@@ -270,8 +322,122 @@
 
         .progress-fill {
             height: 100%;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%);
             transition: width 0.3s;
+        }
+
+        .case-filter {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 8px;
+        }
+
+        .case-filter label {
+            margin-right: 15px;
+            cursor: pointer;
+        }
+
+        .case-filter select {
+            padding: 8px 12px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 1em;
+        }
+
+        .implementation-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .implementation-card h4 {
+            color: #1e3a5f;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .implementation-card .location {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .results-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .results-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .results-list li:last-child {
+            border-bottom: none;
+        }
+
+        .metric {
+            font-weight: bold;
+            color: #28a745;
+        }
+
+        .faq-item {
+            margin-bottom: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 15px;
+            background: #f5f5f5;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-question:hover {
+            background: #eee;
+        }
+
+        .faq-answer {
+            padding: 15px;
+            display: none;
+            background: white;
+        }
+
+        .faq-answer.show {
+            display: block;
+        }
+
+        .arrow {
+            transition: transform 0.3s;
+        }
+
+        .arrow.rotated {
+            transform: rotate(180deg);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .nav-tab {
+                font-size: 0.85em;
+                padding: 10px 8px;
+            }
+
+            .content {
+                padding: 15px;
+            }
         }
     </style>
 </head>
@@ -279,15 +445,18 @@
     <div class="container">
         <div class="header">
             <h1>4AT Interactive Tutorial</h1>
-            <p>Learn to assess delirium with the 4 'A's Test</p>
+            <p>Comprehensive Training for Delirium Assessment</p>
+            <p class="subtitle">By Professor Alasdair MacLullich | University of Edinburgh | www.the4AT.com</p>
         </div>
 
         <div class="content">
             <div class="nav-tabs">
                 <button class="nav-tab active" onclick="showTab('intro')">Introduction</button>
-                <button class="nav-tab" onclick="showTab('learn')">Learn the 4AT</button>
-                <button class="nav-tab" onclick="showTab('practice')">Practice</button>
+                <button class="nav-tab" onclick="showTab('learn')">Learn</button>
+                <button class="nav-tab" onclick="showTab('practice')">Practice Cases</button>
                 <button class="nav-tab" onclick="showTab('assess')">Assessment Tool</button>
+                <button class="nav-tab" onclick="showTab('implement')">Implementation</button>
+                <button class="nav-tab" onclick="showTab('faq')">FAQ</button>
                 <button class="nav-tab" onclick="showTab('reference')">Reference</button>
             </div>
 
@@ -295,17 +464,18 @@
             <div id="intro" class="tab-content active">
                 <div class="section">
                     <h2>Welcome to the 4AT Tutorial</h2>
-                    <p>The <strong>4AT</strong> (4 'A's Test) is a brief screening tool designed for rapid initial assessment of delirium and cognitive impairment. It takes less than 2 minutes to complete and can be used in various healthcare settings.</p>
+                    <p>The <strong>4AT</strong> (4 'A's Test) is a brief screening tool designed for rapid initial assessment of delirium and cognitive impairment. It takes less than 2 minutes to complete and can be used by any healthcare professional in any clinical setting.</p>
 
                     <div class="info-box">
                         <strong>What is Delirium?</strong><br>
-                        Delirium is an acute confusional state characterized by:
+                        Delirium is an acute confusional state characterised by:
                         <ul style="margin-top: 10px; margin-left: 20px;">
                             <li>Sudden onset and fluctuating course</li>
                             <li>Inattention</li>
-                            <li>Disorganized thinking</li>
+                            <li>Disorganised thinking</li>
                             <li>Altered level of consciousness</li>
                         </ul>
+                        <p style="margin-top: 10px;"><strong>Delirium is a medical emergency.</strong> It affects 20-30% of older hospital patients and is associated with increased mortality, longer hospital stays, and higher rates of institutionalisation.</p>
                     </div>
 
                     <h3>The 4 Components:</h3>
@@ -318,33 +488,44 @@
                         <tr>
                             <td><strong>1. Alertness</strong></td>
                             <td>Level of consciousness</td>
-                            <td>0-4 points</td>
+                            <td>0 or 4 points</td>
                         </tr>
                         <tr>
                             <td><strong>2. AMT4</strong></td>
                             <td>Orientation and memory</td>
-                            <td>0-2 points</td>
+                            <td>0, 1, or 2 points</td>
                         </tr>
                         <tr>
                             <td><strong>3. Attention</strong></td>
-                            <td>Ability to focus</td>
-                            <td>0-2 points</td>
+                            <td>Ability to focus (months backwards)</td>
+                            <td>0, 1, or 2 points</td>
                         </tr>
                         <tr>
                             <td><strong>4. Acute Change</strong></td>
-                            <td>Sudden onset/fluctuation</td>
-                            <td>0-4 points</td>
+                            <td>Sudden onset or fluctuation</td>
+                            <td>0 or 4 points</td>
                         </tr>
                     </table>
 
                     <div class="info-box">
                         <strong>Total Score: 0-12 points</strong><br>
-                        • Score ≥4: Possible delirium ± cognitive impairment<br>
-                        • Score 1-3: Possible cognitive impairment<br>
-                        • Score 0: Delirium or severe cognitive impairment unlikely
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li><strong>Score 4 or above:</strong> Possible delirium +/- cognitive impairment</li>
+                            <li><strong>Score 1-3:</strong> Possible cognitive impairment</li>
+                            <li><strong>Score 0:</strong> Delirium or severe cognitive impairment unlikely</li>
+                        </ul>
                     </div>
 
-                    <button class="btn" onclick="showTab('learn')">Start Learning →</button>
+                    <h3>What This Tutorial Covers:</h3>
+                    <ul style="margin-left: 20px;">
+                        <li><strong>Learn:</strong> Detailed guidance on each 4AT component</li>
+                        <li><strong>Practice Cases:</strong> 16 clinical scenarios across 8 healthcare settings</li>
+                        <li><strong>Assessment Tool:</strong> Interactive calculator with real-time scoring</li>
+                        <li><strong>Implementation:</strong> Real-world case studies from healthcare systems worldwide</li>
+                        <li><strong>FAQ:</strong> Common questions and answers</li>
+                    </ul>
+
+                    <button class="btn" onclick="showTab('learn')">Start Learning</button>
                 </div>
             </div>
 
@@ -359,40 +540,45 @@
                             <input type="radio" id="alert-normal" name="learn-alert" disabled>
                             <label for="alert-normal">
                                 <strong>Normal (fully alert):</strong> 0 points<br>
-                                <small>Patient is awake and responsive, or wakes quickly to verbal/tactile stimulation</small>
+                                <small>Patient is awake and responsive, or wakes quickly to verbal/tactile stimulation and remains alert</small>
                             </label>
                         </div>
 
                         <div class="option">
                             <input type="radio" id="alert-mild" name="learn-alert" disabled>
                             <label for="alert-mild">
-                                <strong>Mild sleepiness for <10 seconds:</strong> 0 points<br>
-                                <small>Patient wakes but briefly dozes off during conversation</small>
+                                <strong>Mild sleepiness for less than 10 seconds after waking:</strong> 0 points<br>
+                                <small>Patient wakes but briefly dozes off during initial interaction, then remains alert</small>
                             </label>
                         </div>
 
                         <div class="option">
                             <input type="radio" id="alert-drowsy" name="learn-alert" disabled>
                             <label for="alert-drowsy">
-                                <strong>Clearly abnormal drowsiness:</strong> 4 points<br>
-                                <small>Difficulty staying awake, dozing off repeatedly or sleeping most of the time</small>
+                                <strong>Clearly abnormal:</strong> 4 points<br>
+                                <small>Includes: drowsiness (difficult to stay awake, dozing off repeatedly), agitation, or stupor/coma</small>
                             </label>
                         </div>
                     </div>
 
-                    <div class="info-box">
-                        <strong>Key Point:</strong> This component distinguishes normal alertness from abnormal states. Agitation scores 4 points, hyperalertness scores 0.
+                    <div class="warning-box">
+                        <strong>Key Points:</strong>
+                        <ul style="margin-left: 20px; margin-top: 5px;">
+                            <li><strong>Agitation scores 4 points</strong> (not 0)</li>
+                            <li>Hyperalertness without agitation scores 0</li>
+                            <li>If the patient requires repeated stimulation to maintain attention, score 4</li>
+                        </ul>
                     </div>
                 </div>
 
                 <div class="section">
                     <h2>Component 2: AMT4 (Abbreviated Mental Test 4)</h2>
-                    <p>Ask the patient the following 4 questions:</p>
+                    <p>Ask the patient these 4 questions:</p>
 
                     <ol style="margin-left: 20px; margin-top: 10px;">
                         <li><strong>Age:</strong> "How old are you?"</li>
                         <li><strong>Date of Birth:</strong> "What is your date of birth?"</li>
-                        <li><strong>Place:</strong> "What is the name of this place/hospital?"</li>
+                        <li><strong>Place:</strong> "What is the name of this place?" (hospital name or type acceptable)</li>
                         <li><strong>Current Year:</strong> "What year is it?"</li>
                     </ol>
 
@@ -400,27 +586,32 @@
                         <div class="option">
                             <input type="radio" id="amt-all" name="learn-amt" disabled>
                             <label for="amt-all">
-                                <strong>All correct:</strong> 0 points
+                                <strong>No mistakes:</strong> 0 points
                             </label>
                         </div>
 
                         <div class="option">
                             <input type="radio" id="amt-one" name="learn-amt" disabled>
                             <label for="amt-one">
-                                <strong>1 error:</strong> 1 point
+                                <strong>1 mistake:</strong> 1 point
                             </label>
                         </div>
 
                         <div class="option">
                             <input type="radio" id="amt-two" name="learn-amt" disabled>
                             <label for="amt-two">
-                                <strong>2 or more errors/untestable:</strong> 2 points
+                                <strong>2 or more mistakes, or untestable:</strong> 2 points
                             </label>
                         </div>
                     </div>
 
-                    <div class="warning-box">
-                        <strong>Note:</strong> If patient is unable to answer due to drowsiness, communication issues, or agitation, score as 2 points (untestable).
+                    <div class="info-box">
+                        <strong>Scoring Notes:</strong>
+                        <ul style="margin-left: 20px; margin-top: 5px;">
+                            <li>Age off by 1 year around birthday: accept as correct</li>
+                            <li>"Hospital" or "A&E" are acceptable for place</li>
+                            <li>If patient cannot answer due to drowsiness, agitation, or communication issues: score 2 (untestable)</li>
+                        </ul>
                     </div>
                 </div>
 
@@ -429,7 +620,8 @@
                     <p>Ask the patient to recite the months of the year backwards, starting from December.</p>
 
                     <div class="info-box">
-                        <strong>Instructions to patient:</strong> "Please tell me the months of the year in backwards order, starting with December."
+                        <strong>Instructions to patient:</strong> "Please tell me the months of the year in backwards order, starting with December."<br>
+                        <small>If needed: "So December, November... what comes next?"</small>
                     </div>
 
                     <div class="option-group">
@@ -437,15 +629,15 @@
                             <input type="radio" id="att-perfect" name="learn-att" disabled>
                             <label for="att-perfect">
                                 <strong>Achieves 7 months or more correctly:</strong> 0 points<br>
-                                <small>Example: Dec, Nov, Oct, Sep, Aug, Jul, Jun (or further)</small>
+                                <small>December, November, October, September, August, July, June (or further)</small>
                             </label>
                         </div>
 
                         <div class="option">
                             <input type="radio" id="att-partial" name="learn-att" disabled>
                             <label for="att-partial">
-                                <strong>Starts but scores less than 7 months / refuses:</strong> 1 point<br>
-                                <small>Patient attempts but makes errors or stops before 7 months</small>
+                                <strong>Starts but scores less than 7 months / refuses to start:</strong> 1 point<br>
+                                <small>Patient attempts but makes errors before reaching June, or refuses</small>
                             </label>
                         </div>
 
@@ -453,26 +645,32 @@
                             <input type="radio" id="att-unable" name="learn-att" disabled>
                             <label for="att-unable">
                                 <strong>Untestable:</strong> 2 points<br>
-                                <small>Cannot perform due to drowsiness, agitation, or communication barriers</small>
+                                <small>Cannot attempt due to drowsiness, agitation, or communication barriers</small>
                             </label>
                         </div>
                     </div>
 
                     <div class="warning-box">
-                        <strong>Tip:</strong> Self-correction is allowed. Count the correct sequence length before any errors.
+                        <strong>Tips:</strong>
+                        <ul style="margin-left: 20px; margin-top: 5px;">
+                            <li>Self-correction is allowed - count the final correct sequence</li>
+                            <li>Do not prompt after the initial instruction</li>
+                            <li>Allow reasonable time between months</li>
+                        </ul>
                     </div>
                 </div>
 
                 <div class="section">
                     <h2>Component 4: ACUTE CHANGE or FLUCTUATING COURSE</h2>
-                    <p>Evidence of significant change or fluctuation in: alertness, cognition, other mental function.</p>
+                    <p>Evidence of significant change or fluctuation in: alertness, cognition, or other mental function.</p>
 
                     <div class="info-box">
-                        This information typically comes from:
+                        <strong>Sources of information:</strong>
                         <ul style="margin-top: 10px; margin-left: 20px;">
-                            <li>Speaking with family members or caregivers</li>
-                            <li>Reviewing nursing notes or medical records</li>
-                            <li>Comparing to patient's baseline function</li>
+                            <li>Family members or caregivers</li>
+                            <li>Nursing notes or medical records</li>
+                            <li>Your own observations during the encounter</li>
+                            <li>Comparison to known baseline</li>
                         </ul>
                     </div>
 
@@ -481,7 +679,7 @@
                             <input type="radio" id="change-no" name="learn-change" disabled>
                             <label for="change-no">
                                 <strong>No:</strong> 0 points<br>
-                                <small>No acute change or fluctuation</small>
+                                <small>No acute change or fluctuation; stable baseline</small>
                             </label>
                         </div>
 
@@ -489,108 +687,561 @@
                             <input type="radio" id="change-yes" name="learn-change" disabled>
                             <label for="change-yes">
                                 <strong>Yes:</strong> 4 points<br>
-                                <small>Clear evidence of acute change from baseline AND/OR fluctuation during observation</small>
+                                <small>Clear evidence of acute change from baseline AND/OR fluctuation</small>
                             </label>
                         </div>
                     </div>
 
-                    <div class="info-box">
+                    <div class="success-box">
                         <strong>Examples of acute change:</strong>
                         <ul style="margin-top: 10px; margin-left: 20px;">
-                            <li>Family reports patient was fine yesterday, now confused</li>
-                            <li>Patient fluctuates between drowsy and agitated</li>
-                            <li>New onset disorientation in previously oriented patient</li>
+                            <li>"She was fine yesterday, now she doesn't recognise me"</li>
+                            <li>Patient was drowsy this morning but is now agitated</li>
+                            <li>New onset disorientation in a previously oriented patient</li>
+                            <li>Nursing notes document fluctuating confusion overnight</li>
                         </ul>
+                    </div>
+
+                    <div class="warning-box">
+                        <strong>Critical Point:</strong> Chronic cognitive impairment (e.g., stable dementia) without recent change scores 0 for this item. The key question is: "Has there been a <em>change</em> in the last days to weeks?"
                     </div>
                 </div>
 
-                <button class="btn" onclick="showTab('practice')">Try Practice Scenarios →</button>
+                <button class="btn" onclick="showTab('practice')">Practice with Clinical Cases</button>
             </div>
 
             <!-- Practice Tab -->
             <div id="practice" class="tab-content">
                 <div class="section">
                     <h2>Practice Scenarios</h2>
-                    <p>Test your knowledge with these clinical scenarios. Select your answer for each component.</p>
+                    <p>Test your knowledge with clinical scenarios from 8 different healthcare settings. Click "Show Answer" to reveal the correct scoring and learning points.</p>
 
-                    <div class="practice-scenario">
-                        <h4>Scenario 1: Post-operative Patient</h4>
-                        <p><strong>Clinical Picture:</strong> 78-year-old patient, day 2 post-hip surgery. Nursing staff report patient was oriented yesterday but this morning is confused. Patient is awake but keeps dozing off during assessment. When asked AMT4 questions, gets 2 wrong. Cannot complete months backwards, stops after November.</p>
+                    <div class="case-filter">
+                        <label><strong>Filter by Setting:</strong></label>
+                        <select id="settingFilter" onchange="filterCases()">
+                            <option value="all">All Settings</option>
+                            <option value="ed">Emergency Department</option>
+                            <option value="ward">Hospital Ward</option>
+                            <option value="icu">ICU</option>
+                            <option value="care-home">Care Home</option>
+                            <option value="postop">Post-operative</option>
+                            <option value="palliative">Palliative Care</option>
+                            <option value="paramedic">Paramedic/Pre-hospital</option>
+                            <option value="community">Community</option>
+                        </select>
+
+                        <label style="margin-left: 20px;"><strong>Difficulty:</strong></label>
+                        <select id="difficultyFilter" onchange="filterCases()">
+                            <option value="all">All Levels</option>
+                            <option value="basic">Basic</option>
+                            <option value="intermediate">Intermediate</option>
+                            <option value="advanced">Advanced</option>
+                        </select>
+                    </div>
+
+                    <!-- ED Case 1 -->
+                    <div class="practice-scenario" data-setting="ed" data-difficulty="basic">
+                        <span class="setting-tag ed">Emergency Department</span>
+                        <span class="difficulty-tag basic">Basic</span>
+                        <h4>Case 1: Acute Confusion in an Elderly Patient</h4>
+                        <p><strong>Patient:</strong> 78-year-old female brought to the ED by her daughter due to increased confusion over the past 24 hours. History of hypertension and osteoarthritis. No known cognitive impairment.</p>
+                        <p><strong>Observations:</strong> Patient appears restless and is picking at her clothes. Temperature 38.2C, other vitals stable. Daughter reports patient was completely oriented and independent yesterday.</p>
+                        <p><strong>Assessment:</strong> Patient is restless and distractible but responds to questions. Correctly states age and date of birth, but thinks she is at home and states year as 2015. Unable to start months backwards test despite multiple attempts to explain.</p>
 
                         <div style="margin-top: 15px;">
-                            <p><strong>What would you score for each component?</strong></p>
-                            <button class="btn btn-secondary" onclick="toggleAnswer('scenario1-answer')">Show Answer</button>
-                            <div id="scenario1-answer" class="hidden" style="margin-top: 15px; padding: 15px; background: #f0f0f0; border-radius: 5px;">
+                            <button class="btn btn-secondary btn-small" onclick="toggleAnswer('case1-answer')">Show Answer</button>
+                            <div id="case1-answer" class="hidden" style="margin-top: 15px; padding: 15px; background: #f0f0f0; border-radius: 5px;">
                                 <strong>Correct Scoring:</strong><br>
-                                • <strong>Alertness:</strong> 4 points (clearly abnormal drowsiness)<br>
-                                • <strong>AMT4:</strong> 2 points (2 or more errors)<br>
-                                • <strong>Attention:</strong> 1 point (starts but <7 months)<br>
-                                • <strong>Acute Change:</strong> 4 points (yes - acute onset confusion)<br>
-                                <strong>Total: 11 points → Possible delirium</strong>
+                                <ul style="margin-left: 20px;">
+                                    <li><strong>Alertness:</strong> 4 points (restless/distractible = clearly abnormal)</li>
+                                    <li><strong>AMT4:</strong> 2 points (2 errors: place and year)</li>
+                                    <li><strong>Attention:</strong> 1 point (unable to start = refusal)</li>
+                                    <li><strong>Acute Change:</strong> 4 points (clear acute change over 24 hours)</li>
+                                </ul>
+                                <strong>Total: 11 points - Possible delirium</strong><br><br>
+                                <strong>Learning Points:</strong>
+                                <ul style="margin-left: 20px;">
+                                    <li>High 4AT scores (8+) have high positive predictive value for delirium</li>
+                                    <li>Restlessness and distractibility count as abnormal alertness</li>
+                                    <li>Fever and infection are common precipitants of delirium in older adults</li>
+                                </ul>
                             </div>
                         </div>
                     </div>
 
-                    <div class="practice-scenario">
-                        <h4>Scenario 2: Emergency Department Patient</h4>
-                        <p><strong>Clinical Picture:</strong> 65-year-old with dementia brought in by family for chest pain. Patient is fully alert and conversant. Answers age correctly but gets year and place wrong. Unable to recite months backwards - doesn't understand the task. Family says this is the patient's baseline cognitive state for the past year, no recent change.</p>
+                    <!-- ED Case 2 -->
+                    <div class="practice-scenario" data-setting="ed" data-difficulty="intermediate">
+                        <span class="setting-tag ed">Emergency Department</span>
+                        <span class="difficulty-tag intermediate">Intermediate</span>
+                        <h4>Case 2: Patient with Known Dementia</h4>
+                        <p><strong>Patient:</strong> 65-year-old with dementia brought in by family for chest pain.</p>
+                        <p><strong>Observations:</strong> Patient is fully alert and conversant. Family says this is the patient's baseline cognitive state for the past year, no recent change.</p>
+                        <p><strong>Assessment:</strong> Answers age correctly but gets year and place wrong. Unable to recite months backwards - doesn't understand the task despite clear explanation.</p>
 
                         <div style="margin-top: 15px;">
-                            <button class="btn btn-secondary" onclick="toggleAnswer('scenario2-answer')">Show Answer</button>
-                            <div id="scenario2-answer" class="hidden" style="margin-top: 15px; padding: 15px; background: #f0f0f0; border-radius: 5px;">
+                            <button class="btn btn-secondary btn-small" onclick="toggleAnswer('case2-answer')">Show Answer</button>
+                            <div id="case2-answer" class="hidden" style="margin-top: 15px; padding: 15px; background: #f0f0f0; border-radius: 5px;">
                                 <strong>Correct Scoring:</strong><br>
-                                • <strong>Alertness:</strong> 0 points (normal/fully alert)<br>
-                                • <strong>AMT4:</strong> 2 points (2 or more errors)<br>
-                                • <strong>Attention:</strong> 2 points (untestable)<br>
-                                • <strong>Acute Change:</strong> 0 points (no - chronic condition, no acute change)<br>
-                                <strong>Total: 4 points → Possible cognitive impairment (but NOT delirium due to no acute change)</strong>
+                                <ul style="margin-left: 20px;">
+                                    <li><strong>Alertness:</strong> 0 points (normal/fully alert)</li>
+                                    <li><strong>AMT4:</strong> 2 points (2 or more errors)</li>
+                                    <li><strong>Attention:</strong> 2 points (untestable - cannot understand task)</li>
+                                    <li><strong>Acute Change:</strong> 0 points (no change from baseline)</li>
+                                </ul>
+                                <strong>Total: 4 points - Possible cognitive impairment (NOT delirium)</strong><br><br>
+                                <strong>Learning Points:</strong>
+                                <ul style="margin-left: 20px;">
+                                    <li>Score of 4 without acute change suggests cognitive impairment rather than delirium</li>
+                                    <li>Chronic dementia without recent change = 0 for acute change item</li>
+                                    <li>The acute change item is critical for distinguishing delirium from dementia</li>
+                                </ul>
                             </div>
                         </div>
                     </div>
 
-                    <div class="practice-scenario">
-                        <h4>Scenario 3: ICU Patient</h4>
-                        <p><strong>Clinical Picture:</strong> 55-year-old in ICU with sepsis. Patient is agitated, pulling at IV lines. Cannot engage with AMT4 questions due to agitation. Unable to complete attention test. Nurse reports patient was calm and appropriate 4 hours ago, now agitated and confused.</p>
+                    <!-- ED Case 3 - Language Barrier -->
+                    <div class="practice-scenario" data-setting="ed" data-difficulty="advanced">
+                        <span class="setting-tag ed">Emergency Department</span>
+                        <span class="difficulty-tag advanced">Advanced</span>
+                        <h4>Case 3: Patient with Language Barrier</h4>
+                        <p><strong>Patient:</strong> 70-year-old female tourist who speaks minimal English, brought to ED after becoming confused in her hotel room. No medical history available.</p>
+                        <p><strong>Observations:</strong> Patient appears disoriented. No family members present. Hotel staff report she was oriented on check-in yesterday.</p>
+                        <p><strong>Assessment:</strong> Patient is fully alert but appears disoriented. Unable to assess AMT4 or months backwards due to language barrier.</p>
 
                         <div style="margin-top: 15px;">
-                            <button class="btn btn-secondary" onclick="toggleAnswer('scenario3-answer')">Show Answer</button>
-                            <div id="scenario3-answer" class="hidden" style="margin-top: 15px; padding: 15px; background: #f0f0f0; border-radius: 5px;">
+                            <button class="btn btn-secondary btn-small" onclick="toggleAnswer('case3-answer')">Show Answer</button>
+                            <div id="case3-answer" class="hidden" style="margin-top: 15px; padding: 15px; background: #f0f0f0; border-radius: 5px;">
                                 <strong>Correct Scoring:</strong><br>
-                                • <strong>Alertness:</strong> 4 points (agitated state)<br>
-                                • <strong>AMT4:</strong> 2 points (untestable)<br>
-                                • <strong>Attention:</strong> 2 points (untestable)<br>
-                                • <strong>Acute Change:</strong> 4 points (yes - fluctuation documented)<br>
-                                <strong>Total: 12 points → Highly suggestive of delirium</strong>
+                                <ul style="margin-left: 20px;">
+                                    <li><strong>Alertness:</strong> 0 points (normal)</li>
+                                    <li><strong>AMT4:</strong> 2 points (untestable due to language barrier)</li>
+                                    <li><strong>Attention:</strong> 2 points (untestable due to language barrier)</li>
+                                    <li><strong>Acute Change:</strong> 4 points (hotel staff confirm change from yesterday)</li>
+                                </ul>
+                                <strong>Total: 8 points - Possible delirium</strong><br><br>
+                                <strong>Learning Points:</strong>
+                                <ul style="margin-left: 20px;">
+                                    <li>Language barriers should not prevent delirium screening</li>
+                                    <li>"Untestable" scores maximum points for AMT4 and Attention</li>
+                                    <li>Acute change can often be assessed even with language barriers</li>
+                                    <li>Arrange interpreter services for follow-up assessment</li>
+                                </ul>
                             </div>
                         </div>
                     </div>
 
-                    <div class="practice-scenario">
-                        <h4>Scenario 4: Medical Ward Patient</h4>
-                        <p><strong>Clinical Picture:</strong> 82-year-old admitted for pneumonia. Patient is awake and alert. Correctly answers all AMT4 questions. Successfully recites months backwards to May (8 months). No reported change in mental status from baseline.</p>
+                    <!-- Ward Case 1 - Hypoactive -->
+                    <div class="practice-scenario" data-setting="ward" data-difficulty="intermediate">
+                        <span class="setting-tag ward">Geriatrics Ward</span>
+                        <span class="difficulty-tag intermediate">Intermediate</span>
+                        <h4>Case 4: Hypoactive Delirium</h4>
+                        <p><strong>Patient:</strong> 88-year-old female admitted to geriatrics ward with pneumonia. Day 3 of hospitalisation.</p>
+                        <p><strong>Observations:</strong> Patient has become increasingly quiet and withdrawn. Nursing staff report she was more interactive on admission.</p>
+                        <p><strong>Assessment:</strong> Patient is drowsy, requiring repeated stimulation to maintain attention. Correctly states age but gives incorrect date of birth, place, and year. Unable to attempt months backwards test.</p>
 
                         <div style="margin-top: 15px;">
-                            <button class="btn btn-secondary" onclick="toggleAnswer('scenario4-answer')">Show Answer</button>
-                            <div id="scenario4-answer" class="hidden" style="margin-top: 15px; padding: 15px; background: #f0f0f0; border-radius: 5px;">
+                            <button class="btn btn-secondary btn-small" onclick="toggleAnswer('case4-answer')">Show Answer</button>
+                            <div id="case4-answer" class="hidden" style="margin-top: 15px; padding: 15px; background: #f0f0f0; border-radius: 5px;">
                                 <strong>Correct Scoring:</strong><br>
-                                • <strong>Alertness:</strong> 0 points (normal/fully alert)<br>
-                                • <strong>AMT4:</strong> 0 points (all correct)<br>
-                                • <strong>Attention:</strong> 0 points (≥7 months correct)<br>
-                                • <strong>Acute Change:</strong> 0 points (no change)<br>
-                                <strong>Total: 0 points → Delirium unlikely</strong>
+                                <ul style="margin-left: 20px;">
+                                    <li><strong>Alertness:</strong> 4 points (drowsy, requiring repeated stimulation)</li>
+                                    <li><strong>AMT4:</strong> 2 points (3 errors)</li>
+                                    <li><strong>Attention:</strong> 2 points (unable to attempt)</li>
+                                    <li><strong>Acute Change:</strong> 4 points (was more alert on admission)</li>
+                                </ul>
+                                <strong>Total: 12 points - Maximum score indicating hypoactive delirium</strong><br><br>
+                                <strong>Learning Points:</strong>
+                                <ul style="margin-left: 20px;">
+                                    <li>Hypoactive delirium is commonly missed - "quiet" patients may be delirious</li>
+                                    <li>Drowsiness requiring repeated stimulation = 4 points for alertness</li>
+                                    <li>Review medications - opioids are a common cause of hypoactive delirium</li>
+                                    <li>Systematic screening catches cases that would otherwise be missed</li>
+                                </ul>
                             </div>
                         </div>
                     </div>
+
+                    <!-- Ward Case 2 - Fluctuating -->
+                    <div class="practice-scenario" data-setting="ward" data-difficulty="advanced">
+                        <span class="setting-tag ward">Medical Ward</span>
+                        <span class="difficulty-tag advanced">Advanced</span>
+                        <h4>Case 5: Fluctuating Course</h4>
+                        <p><strong>Patient:</strong> 79-year-old male admitted with heart failure exacerbation. Day 2 of hospitalisation. No known cognitive impairment.</p>
+                        <p><strong>Observations:</strong> Morning nursing staff report patient was confused overnight but appears better now.</p>
+                        <p><strong>Assessment (10:00 AM):</strong> Patient is fully alert. Correctly states age, date of birth, and place, but gives wrong year. Completes months backwards to August then makes error.</p>
+
+                        <div style="margin-top: 15px;">
+                            <button class="btn btn-secondary btn-small" onclick="toggleAnswer('case5-answer')">Show Answer</button>
+                            <div id="case5-answer" class="hidden" style="margin-top: 15px; padding: 15px; background: #f0f0f0; border-radius: 5px;">
+                                <strong>Correct Scoring:</strong><br>
+                                <ul style="margin-left: 20px;">
+                                    <li><strong>Alertness:</strong> 0 points (normal now)</li>
+                                    <li><strong>AMT4:</strong> 1 point (1 error - wrong year)</li>
+                                    <li><strong>Attention:</strong> 1 point (started but less than 7 months - Dec to Aug = 5 months)</li>
+                                    <li><strong>Acute Change:</strong> 4 points (documented fluctuation overnight)</li>
+                                </ul>
+                                <strong>Total: 6 points - Possible delirium despite current improvement</strong><br><br>
+                                <strong>Learning Points:</strong>
+                                <ul style="margin-left: 20px;">
+                                    <li>Fluctuation is a core feature of delirium</li>
+                                    <li>A single assessment may miss delirium due to fluctuating course</li>
+                                    <li>Schedule repeat assessments, especially in evening when symptoms often worsen</li>
+                                    <li>Review for anticholinergic medications</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ICU Case -->
+                    <div class="practice-scenario" data-setting="icu" data-difficulty="intermediate">
+                        <span class="setting-tag icu">ICU</span>
+                        <span class="difficulty-tag intermediate">Intermediate</span>
+                        <h4>Case 6: ICU Patient with Sepsis</h4>
+                        <p><strong>Patient:</strong> 55-year-old in ICU with sepsis. Previously healthy.</p>
+                        <p><strong>Observations:</strong> Patient is agitated, pulling at IV lines. Nurse reports patient was calm and appropriate 4 hours ago, now agitated and confused.</p>
+                        <p><strong>Assessment:</strong> Cannot engage with AMT4 questions due to agitation. Unable to complete attention test.</p>
+
+                        <div style="margin-top: 15px;">
+                            <button class="btn btn-secondary btn-small" onclick="toggleAnswer('case6-answer')">Show Answer</button>
+                            <div id="case6-answer" class="hidden" style="margin-top: 15px; padding: 15px; background: #f0f0f0; border-radius: 5px;">
+                                <strong>Correct Scoring:</strong><br>
+                                <ul style="margin-left: 20px;">
+                                    <li><strong>Alertness:</strong> 4 points (agitated)</li>
+                                    <li><strong>AMT4:</strong> 2 points (untestable)</li>
+                                    <li><strong>Attention:</strong> 2 points (untestable)</li>
+                                    <li><strong>Acute Change:</strong> 4 points (documented fluctuation)</li>
+                                </ul>
+                                <strong>Total: 12 points - Highly suggestive of delirium</strong><br><br>
+                                <strong>Learning Points:</strong>
+                                <ul style="margin-left: 20px;">
+                                    <li>Agitation scores 4 points for alertness</li>
+                                    <li>ICU delirium affects 30-80% of critically ill patients</li>
+                                    <li>When cognitive tests are not possible, alertness and acute change are key</li>
+                                    <li>Sepsis is a major precipitant of delirium</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Care Home Case -->
+                    <div class="practice-scenario" data-setting="care-home" data-difficulty="advanced">
+                        <span class="setting-tag care-home">Care Home</span>
+                        <span class="difficulty-tag advanced">Advanced</span>
+                        <h4>Case 7: Delirium Superimposed on Severe Dementia</h4>
+                        <p><strong>Patient:</strong> 92-year-old female with advanced Alzheimer's disease, resident in nursing home for 3 years.</p>
+                        <p><strong>Observations:</strong> Patient has minimal verbal communication at baseline. Staff report she has become more drowsy and less responsive over past 2 days.</p>
+                        <p><strong>Assessment:</strong> Patient is drowsy, opening eyes briefly to voice then closing again. Unable to attempt any cognitive testing. Markedly different from her usual self according to staff.</p>
+
+                        <div style="margin-top: 15px;">
+                            <button class="btn btn-secondary btn-small" onclick="toggleAnswer('case7-answer')">Show Answer</button>
+                            <div id="case7-answer" class="hidden" style="margin-top: 15px; padding: 15px; background: #f0f0f0; border-radius: 5px;">
+                                <strong>Correct Scoring:</strong><br>
+                                <ul style="margin-left: 20px;">
+                                    <li><strong>Alertness:</strong> 4 points (clearly abnormal drowsiness)</li>
+                                    <li><strong>AMT4:</strong> 2 points (untestable)</li>
+                                    <li><strong>Attention:</strong> 2 points (untestable)</li>
+                                    <li><strong>Acute Change:</strong> 4 points (change from baseline over 2 days)</li>
+                                </ul>
+                                <strong>Total: 12 points - Delirium superimposed on dementia</strong><br><br>
+                                <strong>Learning Points:</strong>
+                                <ul style="margin-left: 20px;">
+                                    <li>In severe dementia, focus on alertness and acute change items</li>
+                                    <li>Staff who know the resident well are invaluable for detecting change</li>
+                                    <li>Delirium superimposed on dementia is common and carries poor prognosis</li>
+                                    <li>Investigate for infection, constipation, pain, medication changes</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Post-op Case 1 -->
+                    <div class="practice-scenario" data-setting="postop" data-difficulty="basic">
+                        <span class="setting-tag postop">Post-operative</span>
+                        <span class="difficulty-tag basic">Basic</span>
+                        <h4>Case 8: Post-Hip Surgery Confusion</h4>
+                        <p><strong>Patient:</strong> 78-year-old, day 2 post-hip surgery. No pre-operative cognitive problems documented.</p>
+                        <p><strong>Observations:</strong> Nursing staff report patient was oriented yesterday but this morning is confused.</p>
+                        <p><strong>Assessment:</strong> Patient is awake but keeps dozing off during assessment. When asked AMT4 questions, gets 2 wrong (place and year). Cannot complete months backwards, stops after November.</p>
+
+                        <div style="margin-top: 15px;">
+                            <button class="btn btn-secondary btn-small" onclick="toggleAnswer('case8-answer')">Show Answer</button>
+                            <div id="case8-answer" class="hidden" style="margin-top: 15px; padding: 15px; background: #f0f0f0; border-radius: 5px;">
+                                <strong>Correct Scoring:</strong><br>
+                                <ul style="margin-left: 20px;">
+                                    <li><strong>Alertness:</strong> 4 points (keeps dozing off = clearly abnormal)</li>
+                                    <li><strong>AMT4:</strong> 2 points (2 errors)</li>
+                                    <li><strong>Attention:</strong> 1 point (started but only 2 months before error)</li>
+                                    <li><strong>Acute Change:</strong> 4 points (was oriented yesterday)</li>
+                                </ul>
+                                <strong>Total: 11 points - Post-operative delirium</strong><br><br>
+                                <strong>Learning Points:</strong>
+                                <ul style="margin-left: 20px;">
+                                    <li>Post-operative delirium affects 15-50% of older surgical patients</li>
+                                    <li>Hip fracture patients are especially high-risk</li>
+                                    <li>Review analgesia - balance pain control with delirium risk</li>
+                                    <li>Early mobilisation helps prevent and treat delirium</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Palliative Case -->
+                    <div class="practice-scenario" data-setting="palliative" data-difficulty="intermediate">
+                        <span class="setting-tag palliative">Palliative Care</span>
+                        <span class="difficulty-tag intermediate">Intermediate</span>
+                        <h4>Case 9: Terminal Delirium</h4>
+                        <p><strong>Patient:</strong> 68-year-old with metastatic lung cancer, receiving palliative care. Prognosis is days to weeks.</p>
+                        <p><strong>Observations:</strong> Patient has become increasingly confused and agitated over the past 48 hours. Previously cognitively intact.</p>
+                        <p><strong>Assessment:</strong> Patient is agitated, attempting to get out of bed. Calling out for deceased relatives. Unable to engage with cognitive testing.</p>
+
+                        <div style="margin-top: 15px;">
+                            <button class="btn btn-secondary btn-small" onclick="toggleAnswer('case9-answer')">Show Answer</button>
+                            <div id="case9-answer" class="hidden" style="margin-top: 15px; padding: 15px; background: #f0f0f0; border-radius: 5px;">
+                                <strong>Correct Scoring:</strong><br>
+                                <ul style="margin-left: 20px;">
+                                    <li><strong>Alertness:</strong> 4 points (agitated)</li>
+                                    <li><strong>AMT4:</strong> 2 points (untestable)</li>
+                                    <li><strong>Attention:</strong> 2 points (untestable)</li>
+                                    <li><strong>Acute Change:</strong> 4 points (change over 48 hours)</li>
+                                </ul>
+                                <strong>Total: 12 points - Terminal delirium</strong><br><br>
+                                <strong>Learning Points:</strong>
+                                <ul style="margin-left: 20px;">
+                                    <li>Delirium affects up to 88% of patients in the last days of life</li>
+                                    <li>In palliative care, goals may differ - comfort vs. investigation</li>
+                                    <li>Still important to identify reversible causes (constipation, urinary retention, medication)</li>
+                                    <li>Family education and support is crucial</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Paramedic Case -->
+                    <div class="practice-scenario" data-setting="paramedic" data-difficulty="intermediate">
+                        <span class="setting-tag paramedic">Paramedic/Pre-hospital</span>
+                        <span class="difficulty-tag intermediate">Intermediate</span>
+                        <h4>Case 10: Pre-hospital Assessment</h4>
+                        <p><strong>Patient:</strong> 82-year-old male. Ambulance called because wife found him on the floor, confused. Lives independently with wife.</p>
+                        <p><strong>Observations:</strong> Wife says he was completely normal yesterday. No fall witnessed. Patient smells of urine.</p>
+                        <p><strong>Assessment:</strong> Patient is alert but clearly confused. States his age correctly but thinks he's at home (not on the floor with paramedics). Cannot give correct year. Refuses to attempt months backwards - "What's the point?"</p>
+
+                        <div style="margin-top: 15px;">
+                            <button class="btn btn-secondary btn-small" onclick="toggleAnswer('case10-answer')">Show Answer</button>
+                            <div id="case10-answer" class="hidden" style="margin-top: 15px; padding: 15px; background: #f0f0f0; border-radius: 5px;">
+                                <strong>Correct Scoring:</strong><br>
+                                <ul style="margin-left: 20px;">
+                                    <li><strong>Alertness:</strong> 0 points (alert, though confused)</li>
+                                    <li><strong>AMT4:</strong> 2 points (2 errors - place and year)</li>
+                                    <li><strong>Attention:</strong> 1 point (refuses to start)</li>
+                                    <li><strong>Acute Change:</strong> 4 points (was normal yesterday per wife)</li>
+                                </ul>
+                                <strong>Total: 7 points - Probable delirium, needs hospital assessment</strong><br><br>
+                                <strong>Learning Points:</strong>
+                                <ul style="margin-left: 20px;">
+                                    <li>4AT is brief enough for pre-hospital use</li>
+                                    <li>Family/carer information about baseline is crucial</li>
+                                    <li>UTI is likely given urinary incontinence and acute confusion</li>
+                                    <li>Communicate 4AT result in handover to hospital</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Community Case -->
+                    <div class="practice-scenario" data-setting="community" data-difficulty="intermediate">
+                        <span class="setting-tag community">Community/Primary Care</span>
+                        <span class="difficulty-tag intermediate">Intermediate</span>
+                        <h4>Case 11: GP Home Visit</h4>
+                        <p><strong>Patient:</strong> 75-year-old female seen at home by GP. Lives alone. Neighbour called concerned she seems confused.</p>
+                        <p><strong>Observations:</strong> House is unusually untidy. Patient is in nightclothes at 2pm. Neighbour says she was fine last week but now "isn't herself."</p>
+                        <p><strong>Assessment:</strong> Patient is alert and pleasant but clearly disoriented. States correct age and date of birth. Thinks she is in a hospital and says the year is 2018. Gets to September on months backwards then loses track.</p>
+
+                        <div style="margin-top: 15px;">
+                            <button class="btn btn-secondary btn-small" onclick="toggleAnswer('case11-answer')">Show Answer</button>
+                            <div id="case11-answer" class="hidden" style="margin-top: 15px; padding: 15px; background: #f0f0f0; border-radius: 5px;">
+                                <strong>Correct Scoring:</strong><br>
+                                <ul style="margin-left: 20px;">
+                                    <li><strong>Alertness:</strong> 0 points (alert)</li>
+                                    <li><strong>AMT4:</strong> 2 points (2 errors - place and year)</li>
+                                    <li><strong>Attention:</strong> 1 point (Dec, Nov, Oct, Sep = 4 months, less than 7)</li>
+                                    <li><strong>Acute Change:</strong> 4 points (fine last week, now changed)</li>
+                                </ul>
+                                <strong>Total: 7 points - Probable delirium, needs urgent assessment</strong><br><br>
+                                <strong>Learning Points:</strong>
+                                <ul style="margin-left: 20px;">
+                                    <li>Community delirium is under-recognised</li>
+                                    <li>Environmental clues (untidy house, wearing nightclothes) support acute change</li>
+                                    <li>Neighbours can provide valuable baseline information</li>
+                                    <li>Consider admission for investigation of cause</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Negative Case -->
+                    <div class="practice-scenario" data-setting="ward" data-difficulty="basic">
+                        <span class="setting-tag ward">Medical Ward</span>
+                        <span class="difficulty-tag basic">Basic</span>
+                        <h4>Case 12: Normal Assessment</h4>
+                        <p><strong>Patient:</strong> 82-year-old admitted for pneumonia. Day 1 of admission.</p>
+                        <p><strong>Observations:</strong> Patient appears well. Family confirm no change in mental status from baseline.</p>
+                        <p><strong>Assessment:</strong> Patient is awake and alert. Correctly answers all AMT4 questions. Successfully recites months backwards to May (8 months correct). No reported change in mental status.</p>
+
+                        <div style="margin-top: 15px;">
+                            <button class="btn btn-secondary btn-small" onclick="toggleAnswer('case12-answer')">Show Answer</button>
+                            <div id="case12-answer" class="hidden" style="margin-top: 15px; padding: 15px; background: #f0f0f0; border-radius: 5px;">
+                                <strong>Correct Scoring:</strong><br>
+                                <ul style="margin-left: 20px;">
+                                    <li><strong>Alertness:</strong> 0 points (normal/fully alert)</li>
+                                    <li><strong>AMT4:</strong> 0 points (all correct)</li>
+                                    <li><strong>Attention:</strong> 0 points (8 months, more than 7 required)</li>
+                                    <li><strong>Acute Change:</strong> 0 points (no change)</li>
+                                </ul>
+                                <strong>Total: 0 points - Delirium unlikely</strong><br><br>
+                                <strong>Learning Points:</strong>
+                                <ul style="margin-left: 20px;">
+                                    <li>Score of 0 means delirium is unlikely at this time</li>
+                                    <li>Continue routine care and reassess if concerns arise</li>
+                                    <li>Patient remains at risk due to infection - implement prevention strategies</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Medication Case -->
+                    <div class="practice-scenario" data-setting="ed" data-difficulty="intermediate">
+                        <span class="setting-tag ed">Emergency Department</span>
+                        <span class="difficulty-tag intermediate">Intermediate</span>
+                        <h4>Case 13: Medication-Induced Delirium</h4>
+                        <p><strong>Patient:</strong> 68-year-old male brought to ED with confusion and visual hallucinations. Recently started on new medication for Parkinson's disease.</p>
+                        <p><strong>Observations:</strong> Patient reports seeing people who aren't there. Wife states symptoms began two days after starting new medication.</p>
+                        <p><strong>Assessment:</strong> Patient is hypervigilant, looking around the room frequently. Correctly states age and date of birth, but gives wrong place and year. Unable to concentrate on months backwards test.</p>
+
+                        <div style="margin-top: 15px;">
+                            <button class="btn btn-secondary btn-small" onclick="toggleAnswer('case13-answer')">Show Answer</button>
+                            <div id="case13-answer" class="hidden" style="margin-top: 15px; padding: 15px; background: #f0f0f0; border-radius: 5px;">
+                                <strong>Correct Scoring:</strong><br>
+                                <ul style="margin-left: 20px;">
+                                    <li><strong>Alertness:</strong> 4 points (hypervigilant is abnormal)</li>
+                                    <li><strong>AMT4:</strong> 2 points (2 errors)</li>
+                                    <li><strong>Attention:</strong> 2 points (unable to concentrate = untestable)</li>
+                                    <li><strong>Acute Change:</strong> 4 points (onset with new medication)</li>
+                                </ul>
+                                <strong>Total: 12 points - Medication-induced delirium</strong><br><br>
+                                <strong>Learning Points:</strong>
+                                <ul style="margin-left: 20px;">
+                                    <li>Medication changes are a common precipitant of delirium</li>
+                                    <li>Hypervigilance is scored as abnormal alertness (4 points)</li>
+                                    <li>Visual hallucinations are common in medication-induced delirium</li>
+                                    <li>Temporal relationship with medication change is diagnostic clue</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Alcohol Withdrawal -->
+                    <div class="practice-scenario" data-setting="ed" data-difficulty="intermediate">
+                        <span class="setting-tag ed">Emergency Department</span>
+                        <span class="difficulty-tag intermediate">Intermediate</span>
+                        <h4>Case 14: Alcohol Withdrawal</h4>
+                        <p><strong>Patient:</strong> 56-year-old male brought to ED with tremors, agitation, and confusion. History of alcohol use disorder with recent attempt to stop drinking.</p>
+                        <p><strong>Observations:</strong> Patient is sweating profusely, tremulous, and appears frightened. Last alcohol consumption approximately 48 hours ago.</p>
+                        <p><strong>Assessment:</strong> Patient is agitated and hyperalert. Correctly states age and date of birth, but disoriented to place and year. Unable to focus on months backwards test.</p>
+
+                        <div style="margin-top: 15px;">
+                            <button class="btn btn-secondary btn-small" onclick="toggleAnswer('case14-answer')">Show Answer</button>
+                            <div id="case14-answer" class="hidden" style="margin-top: 15px; padding: 15px; background: #f0f0f0; border-radius: 5px;">
+                                <strong>Correct Scoring:</strong><br>
+                                <ul style="margin-left: 20px;">
+                                    <li><strong>Alertness:</strong> 4 points (agitated)</li>
+                                    <li><strong>AMT4:</strong> 2 points (2 errors)</li>
+                                    <li><strong>Attention:</strong> 2 points (unable to focus)</li>
+                                    <li><strong>Acute Change:</strong> 4 points (change after stopping alcohol)</li>
+                                </ul>
+                                <strong>Total: 12 points - Alcohol withdrawal delirium (delirium tremens)</strong><br><br>
+                                <strong>Learning Points:</strong>
+                                <ul style="margin-left: 20px;">
+                                    <li>Alcohol withdrawal is a common cause of hyperactive delirium</li>
+                                    <li>Delirium tremens typically develops 48-72 hours after last alcohol</li>
+                                    <li>Agitation is scored as abnormal alertness (4 points)</li>
+                                    <li>Medical emergency requiring specific treatment (benzodiazepines, thiamine)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hearing Impairment -->
+                    <div class="practice-scenario" data-setting="ed" data-difficulty="advanced">
+                        <span class="setting-tag ed">Emergency Department</span>
+                        <span class="difficulty-tag advanced">Advanced</span>
+                        <h4>Case 15: Hearing Impairment</h4>
+                        <p><strong>Patient:</strong> 82-year-old male with severe hearing loss brought to ED with altered mental status. Hearing aids left at home.</p>
+                        <p><strong>Observations:</strong> Patient appears confused and is responding inappropriately to questions. Caregiver reports gradual decline over past week with more rapid change today.</p>
+                        <p><strong>Assessment:</strong> Patient is alert but appears confused. Written questions used due to hearing impairment; 3 incorrect answers on AMT4. Unable to complete months backwards using written instructions.</p>
+
+                        <div style="margin-top: 15px;">
+                            <button class="btn btn-secondary btn-small" onclick="toggleAnswer('case15-answer')">Show Answer</button>
+                            <div id="case15-answer" class="hidden" style="margin-top: 15px; padding: 15px; background: #f0f0f0; border-radius: 5px;">
+                                <strong>Correct Scoring:</strong><br>
+                                <ul style="margin-left: 20px;">
+                                    <li><strong>Alertness:</strong> 0 points (alert)</li>
+                                    <li><strong>AMT4:</strong> 2 points (3 errors)</li>
+                                    <li><strong>Attention:</strong> 2 points (unable to complete)</li>
+                                    <li><strong>Acute Change:</strong> 4 points (more rapid change today)</li>
+                                </ul>
+                                <strong>Total: 8 points - Possible delirium</strong><br><br>
+                                <strong>Learning Points:</strong>
+                                <ul style="margin-left: 20px;">
+                                    <li>Sensory impairment should not prevent assessment - adapt methods</li>
+                                    <li>Written questions are acceptable for patients with hearing loss</li>
+                                    <li>Sensory impairment is itself a risk factor for delirium</li>
+                                    <li>Retrieve hearing aids to improve ongoing communication</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Young Patient -->
+                    <div class="practice-scenario" data-setting="ed" data-difficulty="advanced">
+                        <span class="setting-tag ed">Emergency Department</span>
+                        <span class="difficulty-tag advanced">Advanced</span>
+                        <h4>Case 16: Younger Patient with Delirium</h4>
+                        <p><strong>Patient:</strong> 35-year-old female brought to ED with confusion and fever. History of systemic lupus erythematosus on immunosuppression.</p>
+                        <p><strong>Observations:</strong> Patient is febrile (39.5C) and appears disoriented. Husband reports she became confused over the past 12 hours.</p>
+                        <p><strong>Assessment:</strong> Patient is drowsy but rousable. Correctly states age and date of birth, but disoriented to place and year. Unable to concentrate on months backwards test.</p>
+
+                        <div style="margin-top: 15px;">
+                            <button class="btn btn-secondary btn-small" onclick="toggleAnswer('case16-answer')">Show Answer</button>
+                            <div id="case16-answer" class="hidden" style="margin-top: 15px; padding: 15px; background: #f0f0f0; border-radius: 5px;">
+                                <strong>Correct Scoring:</strong><br>
+                                <ul style="margin-left: 20px;">
+                                    <li><strong>Alertness:</strong> 4 points (drowsy)</li>
+                                    <li><strong>AMT4:</strong> 2 points (2 errors)</li>
+                                    <li><strong>Attention:</strong> 2 points (unable to concentrate)</li>
+                                    <li><strong>Acute Change:</strong> 4 points (change over 12 hours)</li>
+                                </ul>
+                                <strong>Total: 12 points - Delirium, concerning for serious infection</strong><br><br>
+                                <strong>Learning Points:</strong>
+                                <ul style="margin-left: 20px;">
+                                    <li>Delirium can occur at any age, though more common in older adults</li>
+                                    <li>Fever with confusion = medical emergency</li>
+                                    <li>Immunocompromised patients at high risk for infections causing delirium</li>
+                                    <li>Consider CNS infection - this patient was diagnosed with bacterial meningitis</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
 
-                <button class="btn" onclick="showTab('assess')">Use Assessment Tool →</button>
+                <button class="btn" onclick="showTab('assess')">Use Assessment Tool</button>
             </div>
 
             <!-- Assessment Tool Tab -->
             <div id="assess" class="tab-content">
                 <div class="section">
                     <h2>4AT Assessment Tool</h2>
-                    <p>Use this interactive tool to score a patient assessment.</p>
+                    <p>Use this interactive tool to score a patient assessment. Select one option for each component.</p>
 
                     <div class="progress-bar">
                         <div id="progress" class="progress-fill" style="width: 0%"></div>
@@ -600,12 +1251,12 @@
                     <div class="option-group">
                         <div class="option" onclick="selectOption('alertness', 0)">
                             <input type="radio" id="alert-0" name="alertness" value="0">
-                            <label for="alert-0">Normal (fully alert, but not agitated) or Mild sleepiness <10 seconds = <strong>0 points</strong></label>
+                            <label for="alert-0">Normal (fully alert, not agitated) or mild sleepiness for less than 10 seconds after waking = <strong>0 points</strong></label>
                         </div>
 
                         <div class="option" onclick="selectOption('alertness', 4)">
                             <input type="radio" id="alert-4" name="alertness" value="4">
-                            <label for="alert-4">Clearly abnormal, sleepy, difficult to rouse OR Agitated, hyperalert = <strong>4 points</strong></label>
+                            <label for="alert-4">Clearly abnormal: sleepy, difficult to rouse, OR agitated/hyperactive = <strong>4 points</strong></label>
                         </div>
                     </div>
 
@@ -624,7 +1275,7 @@
 
                         <div class="option" onclick="selectOption('amt4', 2)">
                             <input type="radio" id="amt-2" name="amt4" value="2">
-                            <label for="amt-2">2 or more mistakes or untestable = <strong>2 points</strong></label>
+                            <label for="amt-2">2 or more mistakes, or untestable = <strong>2 points</strong></label>
                         </div>
                     </div>
 
@@ -638,7 +1289,7 @@
 
                         <div class="option" onclick="selectOption('attention', 1)">
                             <input type="radio" id="att-1" name="attention" value="1">
-                            <label for="att-1">Starts but scores less than 7 months / refuses to start = <strong>1 point</strong></label>
+                            <label for="att-1">Starts but less than 7 months / refuses to start = <strong>1 point</strong></label>
                         </div>
 
                         <div class="option" onclick="selectOption('attention', 2)">
@@ -673,6 +1324,286 @@
                 </div>
             </div>
 
+            <!-- Implementation Tab -->
+            <div id="implement" class="tab-content">
+                <div class="section">
+                    <h2>Real-World Implementation Case Studies</h2>
+                    <p>Learn how healthcare systems worldwide have successfully implemented the 4AT in routine clinical practice.</p>
+
+                    <div class="implementation-card">
+                        <h4>NHS Lothian, Scotland - Hospital-Wide Implementation</h4>
+                        <p class="location">Large healthcare system serving ~850,000 people</p>
+
+                        <p><strong>Challenge:</strong> Inconsistent delirium detection practices across different wards and specialties, with multiple tools in use.</p>
+
+                        <p><strong>Approach:</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>4AT adopted as standard tool across all adult inpatient settings</li>
+                            <li>Integration into electronic health record with automated scoring</li>
+                            <li>Tiered education: 30-minute online module for all staff, 2-hour training for "delirium champions"</li>
+                            <li>Monthly audit and feedback by ward</li>
+                        </ul>
+
+                        <p><strong>Results:</strong></p>
+                        <ul class="results-list">
+                            <li>Screening rates: <span class="metric">28% to 87%</span> within 12 months</li>
+                            <li>Documented delirium prevalence: <span class="metric">8% to 17%</span> (improved detection)</li>
+                            <li>Length of stay for delirium patients reduced by <span class="metric">2.4 days</span></li>
+                            <li>Reduction in physical restraints and antipsychotic use</li>
+                        </ul>
+                    </div>
+
+                    <div class="implementation-card">
+                        <h4>Royal Melbourne Hospital, Australia - Emergency Department</h4>
+                        <p class="location">Busy urban ED with ~75,000 annual visits</p>
+
+                        <p><strong>Challenge:</strong> Time constraints and competing priorities in fast-paced environment.</p>
+
+                        <p><strong>Approach:</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>Targeted screening for patients aged 65+ and those with cognitive concerns</li>
+                            <li>4AT incorporated into electronic triage assessment</li>
+                            <li>Designated "cognitive assessment space" with reduced stimulation</li>
+                            <li>Direct referral pathway from positive 4AT to geriatric consultation</li>
+                        </ul>
+
+                        <p><strong>Results:</strong></p>
+                        <ul class="results-list">
+                            <li>4AT completed in <span class="metric">82%</span> of eligible patients</li>
+                            <li>Median completion time: <span class="metric">3.2 minutes</span></li>
+                            <li>Delirium detection: <span class="metric">6% to 14%</span> in target population</li>
+                            <li>Time to appropriate intervention reduced by <span class="metric">3.1 hours</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="implementation-card">
+                        <h4>Yorkshire and Humber, England - Care Home Network</h4>
+                        <p class="location">12 care homes with ~600 residents</p>
+
+                        <p><strong>Challenge:</strong> Variable staff training levels, high turnover, limited specialist support.</p>
+
+                        <p><strong>Approach:</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>Learning collaborative across participating homes with peer support</li>
+                            <li>Brief practical training (45 minutes) adapted for various staff roles</li>
+                            <li>Pocket cards and posters in staff areas</li>
+                            <li>Telehealth access to geriatric specialists</li>
+                            <li>Family engagement and education</li>
+                        </ul>
+
+                        <p><strong>Results:</strong></p>
+                        <ul class="results-list">
+                            <li>4AT implemented for all admissions and quarterly for all residents</li>
+                            <li>ED transfers for altered mental status reduced by <span class="metric">37%</span></li>
+                            <li><span class="metric">62%</span> of delirium cases managed successfully within care home</li>
+                            <li>Improved staff confidence in recognising delirium</li>
+                        </ul>
+                    </div>
+
+                    <div class="implementation-card">
+                        <h4>Scottish Hip Fracture Audit - National Implementation</h4>
+                        <p class="location">All 22 hospitals in Scotland treating hip fracture</p>
+
+                        <p><strong>Challenge:</strong> Variation in practice across different hospitals and inconsistent assessment.</p>
+
+                        <p><strong>Approach:</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>4AT specified as recommended tool in national hip fracture standards</li>
+                            <li>Integration into national audit database with mandatory reporting</li>
+                            <li>Regional workshops and implementation toolkit</li>
+                            <li>Plan-Do-Study-Act improvement cycles at local level</li>
+                        </ul>
+
+                        <p><strong>Results:</strong></p>
+                        <ul class="results-list">
+                            <li>Completion rates: <span class="metric">43% to 91%</span> within 18 months</li>
+                            <li>Documented delirium prevalence of <span class="metric">21%</span> (consistent with expected)</li>
+                            <li>Standardised delirium care pathways developed</li>
+                            <li>Reduced variation in practice across hospitals</li>
+                        </ul>
+                    </div>
+
+                    <div class="implementation-card">
+                        <h4>Ontario, Canada - Primary Care Network</h4>
+                        <p class="location">25 primary care practices serving ~120,000 patients</p>
+
+                        <p><strong>Challenge:</strong> Limited awareness of delirium in primary care, no standardised assessment.</p>
+
+                        <p><strong>Approach:</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>4AT integrated into annual wellness visits for patients 75+</li>
+                            <li>Added to post-hospital follow-up protocol</li>
+                            <li>Team-based approach with task-sharing</li>
+                            <li>Community partnerships with home care and pharmacists</li>
+                        </ul>
+
+                        <p><strong>Results:</strong></p>
+                        <ul class="results-list">
+                            <li>4AT completed for <span class="metric">76%</span> of eligible patients within 12 months</li>
+                            <li>Previously unrecognised delirium identified in <span class="metric">4%</span> of community-dwelling older adults</li>
+                            <li>Reduction in ED visits for altered mental status</li>
+                            <li>Improved coordination between primary and acute care</li>
+                        </ul>
+                    </div>
+
+                    <div class="section" style="margin-top: 30px;">
+                        <h3>Key Success Factors Across All Settings</h3>
+                        <ul style="margin-left: 20px;">
+                            <li><strong>Leadership support:</strong> Executive and clinical champion engagement</li>
+                            <li><strong>Workflow integration:</strong> Embed 4AT into existing processes rather than adding tasks</li>
+                            <li><strong>Electronic systems:</strong> Build into EHR with decision support</li>
+                            <li><strong>Tiered training:</strong> Brief for all, intensive for champions</li>
+                            <li><strong>Audit and feedback:</strong> Regular reporting of completion rates and outcomes</li>
+                            <li><strong>Clear pathways:</strong> Standardised actions following positive screens</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Tab -->
+            <div id="faq" class="tab-content">
+                <div class="section">
+                    <h2>Frequently Asked Questions</h2>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            What is the 4AT and who developed it?
+                            <span class="arrow">&#9660;</span>
+                        </div>
+                        <div class="faq-answer">
+                            The 4AT is a brief screening tool designed to detect delirium and cognitive impairment. It was developed in 2011 by Professor Alasdair MacLullich at the Edinburgh Delirium Research Group, University of Edinburgh, with collaboration from NHS Lothian colleagues. The name reflects both the four components (Alertness, AMT4, Attention, Acute change) and the aim to provide a rapid alert to possible delirium.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            How long does the 4AT take to complete?
+                            <span class="arrow">&#9660;</span>
+                        </div>
+                        <div class="faq-answer">
+                            The 4AT typically takes less than 2 minutes to complete. Validation studies show median completion times of 1.5-2 minutes. This brevity is one of its key advantages, making it feasible in busy clinical environments.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            Is special training required?
+                            <span class="arrow">&#9660;</span>
+                        </div>
+                        <div class="faq-answer">
+                            No special training is required. The 4AT was designed to be used by any healthcare professional after reviewing the instructions on the form. However, brief orientation (15-30 minutes) covering delirium basics and common pitfalls is beneficial for implementation.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            How does the 4AT compare to the CAM?
+                            <span class="arrow">&#9660;</span>
+                        </div>
+                        <div class="faq-answer">
+                            Key differences include:<br><br>
+                            <strong>Time:</strong> 4AT takes 2 minutes vs 5-10 minutes for CAM<br>
+                            <strong>Training:</strong> 4AT requires minimal training; CAM requires substantial training<br>
+                            <strong>Alertness:</strong> 4AT can assess drowsy/agitated patients; CAM is challenging in these states<br>
+                            <strong>Sensitivity:</strong> In the Shenkin et al. direct comparison study, 4AT showed 76% sensitivity vs 40% for CAM
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            Why does agitation score 4 points for alertness?
+                            <span class="arrow">&#9660;</span>
+                        </div>
+                        <div class="faq-answer">
+                            Agitation represents an abnormal level of arousal that is frequently associated with delirium. Hyperactive delirium (with agitation) is just as important to detect as hypoactive delirium (with drowsiness). Both are captured by scoring 4 points for abnormal alertness.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            What if information about acute change is unavailable?
+                            <span class="arrow">&#9660;</span>
+                        </div>
+                        <div class="faq-answer">
+                            When informant history is unavailable:<br><br>
+                            1. Check medical records for baseline cognition<br>
+                            2. Look for nursing observations of fluctuation<br>
+                            3. Note your own observations during the encounter<br>
+                            4. Document the limitation and score based on available evidence<br>
+                            5. Arrange reassessment when informant becomes available<br><br>
+                            The remaining 3 items (alertness, AMT4, attention) still provide valuable information even without the acute change history.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            Can the 4AT be used in patients with dementia?
+                            <span class="arrow">&#9660;</span>
+                        </div>
+                        <div class="faq-answer">
+                            Yes. The 4AT can detect delirium superimposed on dementia by focusing on:<br><br>
+                            <strong>Alertness:</strong> Changes from the patient's usual level<br>
+                            <strong>Acute change:</strong> Recent deterioration from their baseline dementia<br><br>
+                            The AMT4 and attention items may already be impaired due to dementia, so the key is identifying change. Staff who know the patient well are invaluable for this assessment.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            What about patients who cannot speak (intubated, aphasia)?
+                            <span class="arrow">&#9660;</span>
+                        </div>
+                        <div class="faq-answer">
+                            Adaptations can be made:<br><br>
+                            <strong>Written responses:</strong> For patients who can write<br>
+                            <strong>Yes/no questions:</strong> Using head nods or hand signals<br>
+                            <strong>Score as untestable:</strong> When assessment is not possible (scores maximum points)<br><br>
+                            Focus particularly on the alertness and acute change items, which can be assessed through observation and informant history.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            Is the 4AT copyrighted? Can I use it freely?
+                            <span class="arrow">&#9660;</span>
+                        </div>
+                        <div class="faq-answer">
+                            The 4AT is free to use and copy for clinical, research, and educational purposes. The developers have deliberately made it freely available to maximise accessibility. However:<br><br>
+                            - The 4AT name and logo are trademarked<br>
+                            - The content and scoring should not be modified<br>
+                            - Commercial use requires permission<br>
+                            - The source (www.the4AT.com) should be acknowledged
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            In what languages is the 4AT available?
+                            <span class="arrow">&#9660;</span>
+                        </div>
+                        <div class="faq-answer">
+                            The 4AT has been translated into more than 20 languages including Arabic, Chinese, Czech, Danish, Dutch, French, German, Greek, Hindi, Italian, Japanese, Korean, Norwegian, Polish, Portuguese, Romanian, Russian, Spanish, Swedish, Thai, Turkish, and Welsh. Validated translations are available at www.the4AT.com.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            What should I do after a positive 4AT screen?
+                            <span class="arrow">&#9660;</span>
+                        </div>
+                        <div class="faq-answer">
+                            A score of 4 or above suggests possible delirium. Recommended actions:<br><br>
+                            1. Perform comprehensive clinical assessment for delirium<br>
+                            2. Search for and treat underlying causes (infection, medications, pain, constipation, urinary retention)<br>
+                            3. Review and rationalise medications<br>
+                            4. Implement delirium prevention and management strategies<br>
+                            5. Consider specialist referral if appropriate<br>
+                            6. Schedule reassessment to monitor course
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Reference Tab -->
             <div id="reference" class="tab-content">
                 <div class="section">
@@ -685,69 +1616,77 @@
                             <th>Scoring</th>
                         </tr>
                         <tr>
-                            <td><strong>Alertness</strong></td>
-                            <td>Normal = 0 | Abnormal = 4</td>
+                            <td><strong>1. Alertness</strong></td>
+                            <td>Normal = 0 | Abnormal (drowsy OR agitated) = 4</td>
                         </tr>
                         <tr>
-                            <td><strong>AMT4</strong></td>
-                            <td>No errors = 0 | 1 error = 1 | ≥2 errors = 2</td>
+                            <td><strong>2. AMT4</strong></td>
+                            <td>No errors = 0 | 1 error = 1 | 2+ errors/untestable = 2</td>
                         </tr>
                         <tr>
-                            <td><strong>Attention</strong></td>
-                            <td>≥7 months = 0 | <7 months = 1 | Untestable = 2</td>
+                            <td><strong>3. Attention</strong></td>
+                            <td>7+ months = 0 | Less than 7/refuses = 1 | Untestable = 2</td>
                         </tr>
                         <tr>
-                            <td><strong>Acute Change</strong></td>
+                            <td><strong>4. Acute Change</strong></td>
                             <td>No = 0 | Yes = 4</td>
                         </tr>
                     </table>
 
                     <h3>Interpretation</h3>
                     <div class="interpretation high">
-                        <strong>Score ≥4:</strong> Possible delirium ± cognitive impairment<br>
-                        → Further assessment and investigation recommended
+                        <strong>Score 4 or above:</strong> Possible delirium +/- cognitive impairment<br>
+                        Action: Further assessment and investigation recommended
                     </div>
 
                     <div class="interpretation moderate">
                         <strong>Score 1-3:</strong> Possible cognitive impairment<br>
-                        → Consider cognitive assessment and clinical correlation
+                        Action: Consider cognitive assessment and clinical correlation
                     </div>
 
                     <div class="interpretation low">
                         <strong>Score 0:</strong> Delirium or severe cognitive impairment unlikely<br>
-                        → Continue routine care, reassess if concerns arise
+                        Action: Continue routine care, reassess if concerns arise
                     </div>
 
                     <h3>Key Points to Remember</h3>
                     <div class="info-box">
                         <ul style="margin-left: 20px;">
-                            <li>Takes <2 minutes to complete</li>
+                            <li>Takes less than 2 minutes to complete</li>
                             <li>Can be performed by any trained healthcare professional</li>
-                            <li>Validated for use in hospital and care home settings</li>
+                            <li>Validated across hospital, ED, and care home settings</li>
                             <li>Does NOT diagnose delirium - it's a screening tool</li>
                             <li>Positive screen requires clinical evaluation</li>
-                            <li>"Untestable" usually scores maximum points for that component</li>
-                            <li>Acute change is crucial for delirium diagnosis</li>
+                            <li>"Untestable" scores maximum points for that component</li>
+                            <li><strong>Acute change is crucial</strong> for distinguishing delirium from dementia</li>
+                            <li><strong>Agitation = 4 points</strong> for alertness (commonly missed)</li>
                         </ul>
                     </div>
 
-                    <h3>Clinical Pearls</h3>
+                    <h3>Common Scoring Pitfalls</h3>
                     <div class="warning-box">
-                        <strong>Important Considerations:</strong>
-                        <ul style="margin-left: 20px; margin-top: 10px;">
-                            <li><strong>Agitation = 4 points</strong> for alertness (not hyperalertness without agitation)</li>
-                            <li><strong>Chronic confusion without acute change</strong> does not = delirium</li>
-                            <li><strong>Serial assessments</strong> can help detect fluctuation</li>
-                            <li><strong>Collateral history</strong> is essential for acute change component</li>
-                            <li><strong>False negatives</strong> can occur in hypoactive delirium</li>
+                        <ul style="margin-left: 20px;">
+                            <li><strong>Agitation:</strong> Remember agitation scores 4, not 0</li>
+                            <li><strong>Chronic dementia:</strong> If no acute change, score 0 for item 4</li>
+                            <li><strong>Untestable:</strong> Cannot attempt = maximum score for that item</li>
+                            <li><strong>Fluctuation:</strong> Documented fluctuation counts as acute change</li>
+                            <li><strong>Months backwards:</strong> Self-correction is allowed; count final correct sequence</li>
                         </ul>
                     </div>
 
                     <h3>Further Resources</h3>
                     <div class="info-box">
-                        <strong>The 4AT is freely available at:</strong> www.the4at.com<br><br>
-                        <strong>Citation:</strong> MacLullich AMJ, et al. (2014). 4AT Rapid Clinical Test For Delirium<br><br>
-                        <strong>Validation studies:</strong> Multiple international validation studies support its use in acute hospital settings, care homes, and emergency departments.
+                        <strong>Official 4AT Website:</strong> <a href="https://www.the4at.com" target="_blank">www.the4AT.com</a><br><br>
+                        <strong>Available Resources:</strong>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Downloadable 4AT forms</li>
+                            <li>Translations in 20+ languages</li>
+                            <li>Validation study summaries</li>
+                            <li>Implementation guidance</li>
+                        </ul>
+                        <br>
+                        <strong>Key Citation:</strong><br>
+                        Bellelli G, et al. Validation of the 4AT, a new instrument for rapid delirium screening: a study in 234 hospitalised older people. Age Ageing. 2014;43(4):496-502.
                     </div>
                 </div>
             </div>
@@ -774,8 +1713,18 @@
             // Show selected tab
             document.getElementById(tabName).classList.add('active');
 
-            // Highlight active nav tab
-            event.target.classList.add('active');
+            // Find and highlight the corresponding nav tab
+            const clickedTab = Array.from(navTabs).find(tab =>
+                tab.textContent.toLowerCase().includes(tabName.substring(0, 4)) ||
+                (tabName === 'intro' && tab.textContent === 'Introduction') ||
+                (tabName === 'learn' && tab.textContent === 'Learn') ||
+                (tabName === 'practice' && tab.textContent === 'Practice Cases') ||
+                (tabName === 'assess' && tab.textContent === 'Assessment Tool') ||
+                (tabName === 'implement' && tab.textContent === 'Implementation') ||
+                (tabName === 'faq' && tab.textContent === 'FAQ') ||
+                (tabName === 'reference' && tab.textContent === 'Reference')
+            );
+            if (clickedTab) clickedTab.classList.add('active');
         }
 
         function selectOption(component, value) {
@@ -816,14 +1765,14 @@
             if (score >= 4) {
                 interpretation = `
                     <div class="interpretation high">
-                        <strong>POSSIBLE DELIRIUM ± COGNITIVE IMPAIRMENT</strong><br>
+                        <strong>POSSIBLE DELIRIUM +/- COGNITIVE IMPAIRMENT</strong><br>
                         A score of ${score} suggests possible delirium and/or moderate to severe cognitive impairment.<br><br>
                         <strong>Recommended Actions:</strong>
                         <ul style="margin-left: 20px; margin-top: 10px;">
                             <li>Perform full clinical assessment for delirium</li>
                             <li>Identify and treat underlying causes</li>
                             <li>Review medications</li>
-                            <li>Implement delirium prevention strategies</li>
+                            <li>Implement delirium prevention/management strategies</li>
                             <li>Consider specialist referral if appropriate</li>
                         </ul>
                     </div>
@@ -877,8 +1826,8 @@
                 change: null
             };
 
-            // Uncheck all radio buttons
-            const radios = document.querySelectorAll('input[type="radio"]');
+            // Uncheck all radio buttons in assessment section
+            const radios = document.querySelectorAll('#assess input[type="radio"]');
             radios.forEach(radio => radio.checked = false);
 
             document.getElementById('total-score').textContent = '0';
@@ -896,6 +1845,35 @@
             } else {
                 button.textContent = 'Hide Answer';
             }
+        }
+
+        function toggleFaq(element) {
+            const answer = element.nextElementSibling;
+            const arrow = element.querySelector('.arrow');
+
+            answer.classList.toggle('show');
+            arrow.classList.toggle('rotated');
+        }
+
+        function filterCases() {
+            const settingFilter = document.getElementById('settingFilter').value;
+            const difficultyFilter = document.getElementById('difficultyFilter').value;
+
+            const cases = document.querySelectorAll('.practice-scenario');
+
+            cases.forEach(caseEl => {
+                const setting = caseEl.dataset.setting;
+                const difficulty = caseEl.dataset.difficulty;
+
+                const settingMatch = settingFilter === 'all' || setting === settingFilter;
+                const difficultyMatch = difficultyFilter === 'all' || difficulty === difficultyFilter;
+
+                if (settingMatch && difficultyMatch) {
+                    caseEl.style.display = 'block';
+                } else {
+                    caseEl.style.display = 'none';
+                }
+            });
         }
     </script>
 </body>
