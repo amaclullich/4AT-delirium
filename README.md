@@ -51,6 +51,18 @@ The 4AT is freely available at: [www.the4at.com](https://www.the4at.com)
 
 **Citation:** MacLullich AMJ, et al. (2014). 4AT Rapid Clinical Test For Delirium
 
+## Delirium in 45 Seconds
+
+`delirium-in-45-seconds.html` is a 45-second animated explainer for hospital staff. It makes the case for changing practice: delirium is common, serious and often missed, so test with the 4AT, look for the causes and support the person. Open the file in a browser; it works offline.
+
+- **Seven chapters:** it's common, it's serious, it's often missed, test with the 4AT, find the causes, support the person, think delirium
+- **Player:** play and pause, a draggable scrubber, speed from 0.5× to 2×, chapter buttons, full screen and keyboard shortcuts (press `?` to list them)
+- **One timeline:** every frame is computed from the playback time, so scrubbing and frame-stepping are exact
+- **Video file:** `delirium-in-45-seconds.mp4` is the same animation at 1920×1080, 30 fps, with no audio, for slides and social media
+- **Sources:** each on-screen figure is referenced under "Transcript and sources" below the player
+
+To re-render the video after editing the page, run `node tools/render-video.js` (needs Playwright with Chromium, and ffmpeg with libx264).
+
 ---
 
 *This educational tool is for training purposes. The 4AT is a screening instrument and does not replace clinical judgment.*
