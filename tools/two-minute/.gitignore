@@ -1,0 +1,6 @@
+models/
+fonts/
+clips/
+clips.json
+out/
+__pycache__/

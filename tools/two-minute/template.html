@@ -1,0 +1,1049 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Delirium in Two Minutes</title>
+<meta name="description" content="A narrated two-minute explainer for hospital staff: what delirium is, how common and serious it is, why it is missed, how to test for it with the 4AT, and what to do next.">
+<style>/*FONTS*/</style>
+<style>
+:root{
+  --bg:#EEF1F5; --surface:#FFFFFF; --ink:#13213A; --muted:#51607A; --line:#D5DCE6;
+  --accent:#177E75; --accent-ink:#FFFFFF; --chip:#EEF2F6; --chip-on:#DDF1EE; --track:#D5DCE6; --kbd:#FFFFFF;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1320; --surface:#131E30; --ink:#EEF2F8; --muted:#A3B1C6; --line:#26344C;
+    --accent:#4FD1C2; --accent-ink:#0B1320; --chip:#1A2740; --chip-on:#173B40; --track:#26344C; --kbd:#1A2740;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1320; --surface:#131E30; --ink:#EEF2F8; --muted:#A3B1C6; --line:#26344C;
+  --accent:#4FD1C2; --accent-ink:#0B1320; --chip:#1A2740; --chip-on:#173B40; --track:#26344C; --kbd:#1A2740;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font:400 16px/1.55 "Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,sans-serif}
+.wrap{max-width:1160px;margin-inline:auto;padding-inline:16px;padding-block:24px 48px;display:grid;gap:14px}
+.head h1{margin:0;font:600 clamp(28px,3.4vw,40px)/1.1 "Source Serif 4",Georgia,serif;letter-spacing:-.01em;text-wrap:balance}
+.head p{margin:6px 0 0;color:var(--muted);max-width:68ch}
+.player{display:grid;gap:10px}
+.stage{position:relative;width:100%;max-width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0E1A2B;box-shadow:0 0 0 1px var(--line),0 20px 44px -28px rgba(10,16,30,.7);cursor:pointer;touch-action:manipulation}
+.stage > svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage:fullscreen{border-radius:0}
+.bigplay{position:absolute;left:50%;top:78%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;padding:12px 22px 12px 18px;border-radius:999px;border:0;background:#3CC2B4;color:#08131F;font:700 clamp(14px,1.6vw,18px)/1 "Atkinson Hyperlegible Next",system-ui,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 8px 24px -10px rgba(0,0,0,.6)}
+.bigplay svg{width:1.25em;height:1.25em}
+.bigplay:hover{background:#5AD3C6}
+.ext-cap{display:none;min-height:3.3em;padding:8px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font:400 15px/1.45 "Atkinson Hyperlegible Next",system-ui,sans-serif;color:var(--ink);text-align:center}
+@media (max-width:700px){.ext-cap{display:block}}
+.controls{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 10px}
+.ibtn{flex:none;min-width:40px;height:40px;padding:0 8px;display:grid;place-items:center;border-radius:9px;border:0;background:transparent;color:var(--ink);cursor:pointer;font:700 14px/1 "Atkinson Hyperlegible Next",system-ui,sans-serif}
+.ibtn:hover{background:var(--chip)}
+.ibtn svg{width:22px;height:22px}
+.ibtn.primary{background:var(--accent);color:var(--accent-ink)}
+.ibtn.primary:hover{background:var(--accent);filter:brightness(1.08)}
+.ibtn[aria-pressed="false"]{color:var(--muted)}
+.ibtn[aria-pressed="true"].cc{background:var(--chip-on)}
+.time{flex:none;font:700 14px/1 "Atkinson Hyperlegible Next",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--muted);min-width:11ch}
+.scrub{position:relative;flex:1 1 220px;height:36px;padding-inline:10px;display:flex;align-items:center;cursor:pointer;touch-action:none;border-radius:8px}
+.track{position:relative;width:100%;height:6px;border-radius:99px;background:var(--track)}
+.fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:var(--accent)}
+.mark{position:absolute;top:-2px;width:3px;height:10px;margin-left:-1.5px;border-radius:2px;background:var(--surface)}
+.thumb{position:absolute;top:50%;left:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--surface);border:3px solid var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.25);pointer-events:none}
+.speed{flex:none;display:flex;align-items:center;gap:6px;color:var(--muted);font:700 13px/1 "Atkinson Hyperlegible Next",system-ui,sans-serif}
+.speed select{font:700 14px/1 "Atkinson Hyperlegible Next",system-ui,sans-serif;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:8px}
+.chapters{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.chap{display:grid;gap:5px;align-content:start;text-align:left;padding:8px 10px 9px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font:700 13px/1.25 "Atkinson Hyperlegible Next",system-ui,sans-serif}
+.chap:hover{background:var(--chip)}
+.chap .n{font:600 12px/1 "Source Serif 4",Georgia,serif;color:var(--muted);font-variant-numeric:tabular-nums}
+.chap .bar{height:3px;border-radius:9px;background:var(--track);overflow:hidden}
+.chap .bar i{display:block;height:100%;width:0;background:var(--accent)}
+.chap[aria-current="true"]{background:var(--chip-on);border-color:transparent}
+.keys{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.keys h2{margin:0 0 8px;font:700 13px/1.2 "Atkinson Hyperlegible Next",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.keys dl{margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 18px}
+.keys dl div{display:flex;gap:10px;align-items:baseline}
+.keys dt{flex:none;min-width:88px}
+.keys dd{margin:0;color:var(--muted);font-size:14px}
+kbd{display:inline-block;min-width:22px;padding:2px 6px;border-radius:6px;border:1px solid var(--line);border-bottom-width:2px;background:var(--kbd);font:700 12px/1.3 "Atkinson Hyperlegible Next",system-ui,sans-serif;text-align:center;color:var(--ink)}
+.notes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 16px}
+.notes summary{cursor:pointer;padding:10px 0;font:700 15px/1.3 "Atkinson Hyperlegible Next",system-ui,sans-serif}
+.notes ol{margin:4px 0 14px;padding-left:22px;display:grid;gap:10px;max-width:74ch}
+.notes li b{font-weight:700}
+.notes .src{display:block;color:var(--muted);font-size:13.5px;line-height:1.45;margin-top:3px}
+.notes p{max-width:74ch;color:var(--muted);font-size:14px}
+.notes a{color:var(--accent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (max-width:820px){
+  .chapters{display:flex;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x proximity}
+  .chap{flex:0 0 128px;scroll-snap-align:start}
+  .time{min-width:0}
+}
+html.cap,html.cap body{background:#0E1A2B}
+html.cap .wrap{max-width:none;padding:0;display:block}
+html.cap .head,html.cap .controls,html.cap .chapters,html.cap .notes,html.cap .keys,html.cap .bigplay{display:none!important}
+html.cap .stage{width:100vw;height:100vh;aspect-ratio:auto;border-radius:0;box-shadow:none}
+
+/* ---------- scene (fixed palette: the frame is a video, not themed) ---------- */
+#scene text{font-family:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,sans-serif;fill:#F3F6FA}
+#scene .serif{font-family:"Source Serif 4",Georgia,serif;font-weight:600}
+#scene .it{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-weight:400}
+#scene .eyebrow{font-weight:700;font-size:24px;letter-spacing:.14em;fill:#3CC2B4}
+#scene .h1{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:60px;letter-spacing:-.005em}
+#scene .t34{font-size:34px}
+#scene .t30{font-size:30px}
+#scene .t26{font-size:26px}
+#scene .t22{font-size:22px}
+#scene .b{font-weight:700}
+#scene .muted{fill:#A9BACD}
+#scene .faint{fill:#7B92AD}
+#scene .teal{fill:#3CC2B4}
+#scene .amber{fill:#F2B544}
+#scene .coral{fill:#F07A68}
+#scene .src{font-size:21px;fill:#7B92AD}
+#scene .cap{font-size:38px;fill:#FFFFFF}
+#scene .icon{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+#scene .card{fill:#13243A;stroke:#25405E;stroke-width:2}
+#scene .draw{stroke-dasharray:1 1;stroke-dashoffset:1}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <h1>Delirium in two minutes</h1>
+    <p>A narrated explainer for hospital staff: what delirium is, how common and serious it is, why it is missed, how to test for it with the 4AT, and what to do next. Sound on; captions are on by default.</p>
+  </header>
+
+  <section class="player" aria-label="Narrated explainer">
+    <div class="stage" id="stage">
+      <svg id="scene" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#10203A"/><stop offset="1" stop-color="#0A1422"/>
+          </linearGradient>
+          <radialGradient id="bgGlow" cx="72%" cy="30%" r="60%">
+            <stop offset="0" stop-color="#1D3A5C" stop-opacity=".55"/><stop offset="1" stop-color="#1D3A5C" stop-opacity="0"/>
+          </radialGradient>
+          <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+            <circle cx="16" cy="16" r="1.3" fill="#FFFFFF" opacity=".05"/>
+          </pattern>
+          <linearGradient id="traceGrad" gradientUnits="userSpaceOnUse" x1="1060" y1="0" x2="1800" y2="0">
+            <stop offset="0" stop-color="#3CC2B4"/><stop offset=".55" stop-color="#F2B544"/><stop offset="1" stop-color="#F07A68"/>
+          </linearGradient>
+          <!-- line icons on a 64 unit grid; colour comes from currentColor -->
+          <symbol id="i-clock" viewBox="0 0 64 64"><circle fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" cx="32" cy="32" r="23"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M32 18V32L42 38"/></symbol>
+          <symbol id="i-wave" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M4 32C9 26 12 26 16 32S22 40 26 32 32 12 38 32 44 50 50 32 56 26 60 32"/></symbol>
+          <symbol id="i-cross" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M25 8H39V25H56V39H39V56H25V39H8V25H25Z"/></symbol>
+          <symbol id="i-fall" viewBox="0 0 64 64"><circle fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" cx="43" cy="14" r="6"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M39 22L28 38M28 38L17 48M28 38L37 50M35 27L48 31M35 27L25 20M8 57H56"/></symbol>
+          <symbol id="i-cal" viewBox="0 0 64 64"><rect fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" x="10" y="14" width="44" height="40" rx="6"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M10 26H54M22 8V18M42 8V18M20 36H26M30 36H36M40 36H46M20 45H26M30 45H36"/></symbol>
+          <symbol id="i-brain" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M32 12C28 8 18 8 16 16 8 18 7 28 11 32 6 38 10 48 18 48 20 55 30 57 32 52 34 57 44 55 46 48 54 48 58 38 53 32 57 28 56 18 48 16 46 8 36 8 32 12ZM32 12V52"/></symbol>
+          <symbol id="i-watch" viewBox="0 0 64 64"><circle fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" cx="32" cy="36" r="21"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M32 36V24M26 9H38M32 9V15M48 18L52 14"/></symbol>
+          <symbol id="i-usercheck" viewBox="0 0 64 64"><circle fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" cx="26" cy="20" r="10"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M8 54C8 42 16 35 26 35 31 35 35 37 38 40M40 48L46 54 58 40"/></symbol>
+          <symbol id="i-pill" viewBox="0 0 64 64"><g transform="rotate(-40 32 32)"><rect fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" x="10" y="22" width="44" height="20" rx="10"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M32 22V42"/></g></symbol>
+          <symbol id="i-germ" viewBox="0 0 64 64"><circle fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" cx="32" cy="32" r="13"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M32 19V11M32 45V53M19 32H11M45 32H53M22.8 22.8L17 17M41.2 41.2L47 47M41.2 22.8L47 17M22.8 41.2L17 47"/><circle fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" cx="28" cy="29" r="2"/><circle fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" cx="36" cy="35" r="2"/></symbol>
+          <symbol id="i-bolt" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M36 6L16 36H30L26 58 48 26H34Z"/></symbol>
+          <symbol id="i-drop" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M32 7C40 19 48 28 48 39A16 16 0 0 1 16 39C16 28 24 19 32 7Z"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M24 40A8 8 0 0 0 31 47"/></symbol>
+          <symbol id="i-wc" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M40 10H52V30H40ZM12 30H52C52 42 44 48 34 48H28L26 56H42L40 48"/></symbol>
+          <symbol id="i-flask" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M24 8H40M28 8V48A4 4 0 0 0 36 48V8M28 30H36"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M44 20L50 26M50 20L44 26" transform="translate(-2 8)"/></symbol>
+          <symbol id="i-glasses" viewBox="0 0 64 64"><circle fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" cx="18" cy="36" r="10"/><circle fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" cx="46" cy="36" r="10"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M28 35C30 32 34 32 36 35M8 34L4 24M56 34L60 24"/></symbol>
+          <symbol id="i-cup" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M18 20H46L42 56H22ZM20 32H44M36 20L42 6H50"/></symbol>
+          <symbol id="i-moon" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M44 44A20 20 0 1 1 30 10 16 16 0 0 0 44 44Z"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M48 12V20M44 16H52"/></symbol>
+          <symbol id="i-walk" viewBox="0 0 64 64"><circle fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" cx="30" cy="10" r="5"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M29 18L26 36M26 36L20 54M26 36L34 52M28 24L20 30M28 24L38 28M40 28L44 56"/></symbol>
+          <symbol id="i-people" viewBox="0 0 64 64"><circle fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" cx="22" cy="22" r="8"/><circle fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" cx="44" cy="24" r="7"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M6 52C6 41 13 35 22 35S38 41 38 52M36 38C38 36 41 35 44 35 52 35 58 41 58 50"/></symbol>
+          <symbol id="i-nopill" viewBox="0 0 64 64"><circle fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" cx="32" cy="32" r="24"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M15 15L49 49"/><g transform="rotate(-40 32 32)"><rect fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" x="18" y="26" width="28" height="12" rx="6"/></g></symbol>
+          <symbol id="i-talk" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M8 12H40V34H22L14 42V34H8Z"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M44 22H56V42H50V50L42 42H28V38"/></symbol>
+          <symbol id="i-alert" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M32 8L58 54H6Z"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M32 24V38M32 46V47"/></symbol>
+          <symbol id="i-bed" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M6 16V52M6 40H58V52M58 34V40M14 34H58V40M14 34C14 28 18 26 22 26H30V34"/><circle fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" cx="17" cy="27" r="5"/></symbol>
+          <symbol id="i-change" viewBox="0 0 64 64"><circle fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" cx="26" cy="22" r="10"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M8 54C8 42 16 35 26 35S44 42 44 54"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M52 10V28M52 36V37"/></symbol>
+          <symbol id="person" viewBox="0 0 40 40"><circle cx="20" cy="11" r="7.5"/><path d="M6 38C6 27 12 21 20 21S34 27 34 38Z"/></symbol>
+        </defs>
+
+        <rect width="1920" height="1080" fill="url(#bgGrad)"/>
+        <rect width="1920" height="1080" fill="url(#bgGlow)"/>
+        <rect width="1920" height="1080" fill="url(#dots)"/>
+
+        <!-- Title card -->
+        <g id="s0">
+          <text id="t0eyebrow" class="eyebrow" x="120" y="420">FOR HOSPITAL STAFF · 2 MINUTES</text>
+          <path id="t0rule" class="draw" pathLength="1" d="M120 446H560" stroke="#3CC2B4" stroke-width="3" fill="none"/>
+          <text id="t0title" class="serif" x="108" y="600" style="font-size:190px">Delirium</text>
+          <g id="t0sub" class="it muted" style="font-size:58px"><text id="t0w1" class="it muted" x="120" y="690">Common.</text><text id="t0w2" class="it muted" x="355" y="690">Serious.</text><text id="t0w3" class="it muted" x="575" y="690">Often missed.</text></g>
+          <path id="t0trace" class="draw" pathLength="1" fill="none" stroke="url(#traceGrad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d=""/>
+        </g>
+
+        <!-- 1: what it is -->
+        <g id="s1">
+          <g id="bedScene" transform="translate(560 816)">
+            <g id="iv">
+              <path d="M-440 0V-540" stroke="#4E6784" stroke-width="8" stroke-linecap="round"/>
+              <path d="M-476 -540H-404M-478 0H-402" stroke="#4E6784" stroke-width="7" stroke-linecap="round"/>
+              <rect x="-470" y="-522" width="46" height="82" rx="13" fill="#BFD9E6" opacity=".9"/>
+              <rect x="-462" y="-490" width="30" height="42" rx="8" fill="#9CC4D6" opacity=".9"/>
+              <path d="M-447 -440C-447 -360 -370 -290 -250 -236" fill="none" stroke="#BFD9E6" stroke-width="3" opacity=".75"/>
+            </g>
+            <ellipse cx="0" cy="6" rx="370" ry="15" fill="#000" opacity=".25"/>
+            <path d="M-296 -112V-18M296 -112V-18" stroke="#3F5875" stroke-width="16"/>
+            <circle cx="-296" cy="-14" r="15" fill="#2B3E55"/><circle cx="296" cy="-14" r="15" fill="#2B3E55"/>
+            <rect x="-332" y="-136" width="664" height="30" rx="10" fill="#5D7896"/>
+            <rect x="-354" y="-344" width="34" height="240" rx="14" fill="#6F8AA8"/>
+            <rect x="320" y="-254" width="30" height="150" rx="13" fill="#6F8AA8"/>
+            <rect x="-324" y="-168" width="648" height="38" rx="16" fill="#E6ECF2"/>
+            <path d="M-318 -172C-328 -230 -290 -262 -234 -256C-190 -252 -172 -218 -184 -172Z" fill="#F4F7FA"/>
+            <path d="M-302 -170C-298 -216 -264 -238 -228 -238C-192 -238 -166 -216 -160 -170Z" fill="#8FB0D3"/>
+            <g id="ptHead" transform="translate(-236 -276)">
+              <path d="M-44 0C-52 -34 -28 -58 2 -56C30 -56 46 -36 42 -8C36 -22 20 -30 4 -30C-16 -30 -34 -18 -44 0Z" fill="#D8D5CF"/>
+              <ellipse cx="0" cy="0" rx="38" ry="43" fill="#EBC9AE"/>
+              <path d="M-40 -2C-40 -30 -20 -46 6 -44C28 -42 42 -26 38 -8C30 -22 14 -28 -4 -26C-20 -24 -32 -16 -40 -2Z" fill="#D8D5CF"/>
+              <ellipse cx="-26" cy="6" rx="7" ry="10" fill="#DDB395"/>
+              <g id="ptEyeOpen" fill="#27303D"><ellipse cx="11" cy="-2" rx="4" ry="5"/><ellipse cx="27" cy="-2" rx="3.4" ry="4.6"/></g>
+              <path id="ptEyeShut" d="M6 0q5 4 10 0M22 0q4 3.5 8 0" stroke="#27303D" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M6 -12L16 -13M23 -13L30 -11" stroke="#B9B3AA" stroke-width="3" stroke-linecap="round"/>
+              <path d="M22 4q5 8 -1 12" stroke="#C99C7C" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M8 26q8 2.5 16 0" stroke="#9E6B58" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </g>
+            <path d="M-194 -168C-192 -212 -152 -220 -100 -216C0 -210 100 -206 180 -212C236 -216 264 -234 292 -228C320 -222 324 -196 320 -168Z" fill="#D5DEE8"/>
+            <path d="M-196 -198C-150 -216 -108 -218 -66 -212L-68 -192C-108 -198 -150 -196 -194 -180Z" fill="#EEF2F7"/>
+            <path d="M-172 -206C-132 -196 -92 -196 -62 -202" stroke="#8FB0D3" stroke-width="24" stroke-linecap="round" fill="none"/>
+            <circle cx="-52" cy="-203" r="13" fill="#EBC9AE"/>
+            <g id="ptAgit" stroke="#F07A68" stroke-width="4.5" stroke-linecap="round" fill="none">
+              <path d="M-300 -330L-322 -346M-290 -356L-300 -380M-266 -364L-262 -388M-40 -226L-24 -244M-30 -196L-8 -198"/>
+            </g>
+          </g>
+          <g id="whatRows"></g>
+          <g id="typeRows"></g>
+        </g>
+
+        <!-- 2: how common -->
+        <g id="s2">
+          <text id="bigPct" class="serif amber" x="112" y="560" style="font-size:210px">23.6%</text>
+          <text id="pctLbl1" class="t30 muted" x="120" y="636">pooled prevalence, older medical inpatients</text>
+          <text id="pctLbl2" class="t26 faint" x="120" y="684">95% CI 19–29%</text>
+          <g id="waffle" transform="translate(1180 292)"></g>
+          <text id="waffleKey" class="t22 faint" x="1180" y="848">Each figure: 1 in 100 patients</text>
+        </g>
+
+        <!-- 3: why it matters -->
+        <g id="s3">
+          <text id="fpTitle" class="t26 b muted" x="120" y="306">With delirium, compared with without</text>
+          <g id="forest"></g>
+          <g id="harmTiles"></g>
+          <text id="fright" class="it muted" x="120" y="800" style="font-size:42px">Often frightening for patients and families.</text>
+        </g>
+
+        <!-- 4: often missed -->
+        <g id="s4">
+          <rect x="120" y="330" width="1680" height="120" rx="14" fill="#1A2E47"/>
+          <rect id="barRec" x="120" y="330" width="0" height="120" rx="14" fill="#3CC2B4"/>
+          <rect id="barMiss" x="120" y="330" width="0" height="120" rx="14" fill="#F07A68"/>
+          <text id="barRecNum" class="serif" x="150" y="415" style="font-size:66px;fill:#08131F">34%</text>
+          <text id="barMissNum" class="serif" x="1770" y="415" text-anchor="end" style="font-size:66px;fill:#1B0B08">66%</text>
+          <text id="barRecLbl" class="t30" x="120" y="506">Recognised by the usual care team</text>
+          <text id="barMissLbl" class="t30" x="1800" y="506" text-anchor="end">Not recognised</text>
+          <g id="screenCard">
+            <rect class="card" x="120" y="590" width="1080" height="190" rx="16"/>
+            <rect x="120" y="590" width="8" height="190" rx="4" fill="#3CC2B4"/>
+            <text class="t30 b teal" x="164" y="648">Screening helps</text>
+            <text class="t30" x="164" y="700">Where patients were screened, delirium was more likely</text>
+            <text class="t30" x="164" y="746">to be recognised: OR 5.47 (95% CI 2.67–11.21).</text>
+          </g>
+        </g>
+
+        <!-- 5: the 4AT -->
+        <g id="s5">
+          <g id="form">
+            <rect class="card" x="120" y="262" width="960" height="590" rx="18"/>
+            <text class="serif" x="158" y="322" style="font-size:44px">4AT</text>
+            <text class="t26 muted" x="262" y="320">Rapid clinical test for delirium</text>
+            <text class="t22 faint" x="1044" y="320" text-anchor="end">Score</text>
+            <path d="M140 346H1060" stroke="#25405E" stroke-width="2"/>
+            <g id="formRows"></g>
+            <path d="M140 776H1060" stroke="#25405E" stroke-width="2"/>
+            <g id="formTotal">
+              <text class="t26 b amber" x="158" y="812">4 or more: possible delirium ± cognitive impairment</text>
+              <text class="t22 muted" x="158" y="840">1–3: possible cognitive impairment · 0: delirium or severe cognitive impairment unlikely</text>
+            </g>
+          </g>
+          <g id="facts">
+            <use href="#i-watch" x="1160" y="276" width="56" height="56" style="color:#3CC2B4"/>
+            <text class="t34" x="1236" y="316">About 2 minutes</text>
+            <use id="factTrain" href="#i-usercheck" x="1160" y="350" width="56" height="56" style="color:#3CC2B4"/>
+            <text id="factTrainT" class="t34" x="1236" y="390">No special training</text>
+          </g>
+          <g id="acc">
+            <text class="t26 b muted" x="1160" y="476">Diagnostic accuracy</text>
+            <text class="t22 faint" x="1160" y="508">17 studies · 3,702 observations</text>
+            <text class="t26" x="1160" y="560">Sensitivity</text>
+            <rect x="1160" y="576" width="460" height="16" rx="8" fill="#1A2E47"/>
+            <rect id="sensCI" x="1160" y="576" width="0" height="16" rx="8" fill="#3CC2B4" opacity=".35"/>
+            <rect id="sensBar" x="1160" y="576" width="0" height="16" rx="8" fill="#3CC2B4"/>
+            <text id="sensVal" class="serif" x="1800" y="594" text-anchor="end" style="font-size:38px">0.88</text>
+            <text class="t22 faint" x="1160" y="620">95% CI 0.80–0.93</text>
+            <text class="t26" x="1160" y="668">Specificity</text>
+            <rect x="1160" y="684" width="460" height="16" rx="8" fill="#1A2E47"/>
+            <rect id="specCI" x="1160" y="684" width="0" height="16" rx="8" fill="#3CC2B4" opacity=".35"/>
+            <rect id="specBar" x="1160" y="684" width="0" height="16" rx="8" fill="#3CC2B4"/>
+            <text id="specVal" class="serif" x="1800" y="702" text-anchor="end" style="font-size:38px">0.88</text>
+            <text class="t22 faint" x="1160" y="728">95% CI 0.82–0.92</text>
+          </g>
+          <g id="when">
+            <text class="t26 b muted" x="1160" y="784">Use it</text>
+            <g id="when1"><rect x="1248" y="752" width="238" height="48" rx="24" fill="#173B40"/><text class="t26" x="1367" y="785" text-anchor="middle">On admission</text></g>
+            <g id="when2"><rect x="1248" y="810" width="552" height="48" rx="24" fill="#173B40"/><text class="t26" x="1524" y="843" text-anchor="middle">Whenever someone seems different</text></g>
+          </g>
+        </g>
+
+        <!-- 6: act on it -->
+        <g id="s6">
+          <g id="alertCard">
+            <rect class="card" x="120" y="286" width="630" height="300" rx="16"/>
+            <rect x="120" y="286" width="8" height="300" rx="4" fill="#F07A68"/>
+            <use href="#i-alert" x="160" y="318" width="60" height="60" style="color:#F07A68"/>
+            <text class="t34 b" x="160" y="430">Can be the first sign of</text>
+            <text class="t34 b" x="160" y="474">serious illness, such as sepsis</text>
+            <text id="multi" class="t30 amber" x="160" y="540">Often more than one cause</text>
+          </g>
+          <g id="checks"></g>
+        </g>
+
+        <!-- 7: support and prevent -->
+        <g id="s7">
+          <g id="supportTiles"></g>
+          <g id="prev">
+            <text class="t26 b muted" x="120" y="590">New delirium in hospital</text>
+            <text class="t30" x="120" y="660">Usual care</text>
+            <rect id="barUsual" x="470" y="630" width="0" height="42" rx="8" fill="#4A6380"/>
+            <text id="valUsual" class="serif" x="0" y="666" style="font-size:40px">18.4%</text>
+            <text class="t30" x="120" y="740">Multicomponent care</text>
+            <rect id="barMulti" x="470" y="710" width="0" height="42" rx="8" fill="#3CC2B4"/>
+            <text id="valMulti" class="serif teal" x="0" y="746" style="font-size:40px">10.5%</text>
+            <text class="t22 faint" x="120" y="800">RR 0.57 (95% CI 0.46–0.71) · 14 studies · 3,693 participants · moderate certainty</text>
+          </g>
+          <g id="dont">
+            <use href="#i-nopill" x="1250" y="600" width="60" height="60" style="color:#F07A68"/>
+            <text class="t34" x="1330" y="642">Avoid routine sedatives</text>
+            <use id="talkIcon" href="#i-talk" x="1250" y="696" width="60" height="60" style="color:#3CC2B4"/>
+            <text id="talkT" class="t34" x="1330" y="738">Explain, and involve the family</text>
+          </g>
+        </g>
+
+        <!-- 8: summary -->
+        <g id="s8">
+          <g id="sum1"><rect x="120" y="296" width="8" height="84" rx="4" fill="#3CC2B4"/><text class="serif" x="156" y="368" style="font-size:92px">Think delirium.</text></g>
+          <g id="sum2"><rect x="120" y="436" width="8" height="84" rx="4" fill="#3CC2B4"/><text class="serif" x="156" y="508" style="font-size:92px">Test with the <tspan style="fill:#3CC2B4">4AT</tspan>.</text></g>
+          <g id="sum3"><rect x="120" y="576" width="8" height="84" rx="4" fill="#3CC2B4"/><text class="serif" x="156" y="648" style="font-size:92px">Act on the result.</text></g>
+          <g id="sumUrl"><text class="t34 b teal" x="156" y="780">the4AT.com</text><text class="t30 muted" x="376" y="780">Free to use</text></g>
+        </g>
+
+        <!-- shared furniture -->
+        <g id="hdr">
+          <g id="eyebrows"></g>
+          <g id="headings"></g>
+          <text id="chCount" class="t22 faint" x="1800" y="128" text-anchor="end" style="font-variant-numeric:tabular-nums"></text>
+        </g>
+        <g id="sources"></g>
+        <g id="capG">
+          <rect id="capBox" rx="12" fill="#050B16" fill-opacity=".8"/>
+          <text id="capL1" class="cap" x="960" text-anchor="middle"></text>
+          <text id="capL2" class="cap" x="960" text-anchor="middle"></text>
+        </g>
+        <rect id="progress" x="0" y="1076" width="0" height="4" fill="#3CC2B4" opacity=".8"/>
+        <text id="measure" class="cap" x="-9999" y="-9999" style="visibility:hidden"></text>
+      </svg>
+      <button class="bigplay" id="bigplay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg><span id="bigplayLbl">Play with sound · 2:00</span></button>
+    </div>
+    <div class="ext-cap" id="extCap" aria-hidden="true"></div>
+
+    <div class="controls">
+      <button class="ibtn primary" id="playBtn" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></button>
+      <div class="time" aria-hidden="true"><span id="tNow">0:00.0</span> / 2:00.0</div>
+      <div class="scrub" id="scrub" role="slider" tabindex="0" aria-label="Position in video" aria-valuemin="0" aria-valuemax="120" aria-valuenow="0" aria-valuetext="0.0 seconds">
+        <div class="track" id="track"><div class="fill" id="fill"></div><div class="thumb" id="thumb"></div></div>
+      </div>
+      <button class="ibtn cc" id="ccBtn" type="button" aria-pressed="true" aria-label="Captions">CC</button>
+      <button class="ibtn" id="muteBtn" type="button" aria-pressed="false" aria-label="Mute"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="muteIcon" fill="currentColor" d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <label class="speed" for="speed">Speed
+        <select id="speed">
+          <option value="0.75">0.75×</option>
+          <option value="1" selected>1×</option>
+          <option value="1.25">1.25×</option>
+          <option value="1.5">1.5×</option>
+        </select>
+      </label>
+      <button class="ibtn" id="fsBtn" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="ibtn" id="keysBtn" type="button" aria-label="Keyboard shortcuts" aria-expanded="false" aria-controls="keys">?</button>
+    </div>
+
+    <nav class="chapters" id="chapters" aria-label="Chapters"></nav>
+
+    <div class="keys" id="keys" hidden>
+      <h2>Keyboard shortcuts</h2>
+      <dl>
+        <div><dt><kbd>Space</kbd> <kbd>K</kbd></dt><dd>Play or pause</dd></div>
+        <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Back or forward 5 s (Shift: 1 s)</dd></div>
+        <div><dt><kbd>,</kbd> <kbd>.</kbd></dt><dd>Step one frame (1/30 s)</dd></div>
+        <div><dt><kbd>1</kbd>–<kbd>8</kbd></dt><dd>Jump to a chapter</dd></div>
+        <div><dt><kbd>P</kbd> <kbd>N</kbd></dt><dd>Previous or next chapter</dd></div>
+        <div><dt><kbd>C</kbd></dt><dd>Captions on or off</dd></div>
+        <div><dt><kbd>M</kbd></dt><dd>Mute or unmute</dd></div>
+        <div><dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Slower or faster</dd></div>
+        <div><dt><kbd>Home</kbd> <kbd>End</kbd></dt><dd>Start or end</dd></div>
+        <div><dt><kbd>F</kbd></dt><dd>Full screen</dd></div>
+        <div><dt><kbd>?</kbd></dt><dd>Show or hide this list</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <details class="notes">
+    <summary>Transcript and sources</summary>
+    <ol id="transcript"></ol>
+    <p>Figures were checked against the cited papers in PubMed. Narration uses a synthetic voice (Kokoro text-to-speech); the music and sound effects are synthesised in code. The 4AT is free to use: <a href="https://www.the4at.com">the4AT.com</a>. This explainer supports clinical judgement and does not replace it.</p>
+  </details>
+  <div class="sr" id="live" aria-live="polite"></div>
+</main>
+
+<script type="application/json" id="timeline">/*TIMELINE*/</script>
+<script>window.SOUNDTRACK_URI = '/*AUDIO*/';</script>
+<script>
+(() => {
+'use strict';
+const TL = JSON.parse(document.getElementById('timeline').textContent);
+const DUR = TL.duration, FPS = 30;
+const CH = TL.chapters;
+const EYEBROW = ['01 · WHAT IT IS', '02 · HOW COMMON', '03 · WHY IT MATTERS', '04 · OFTEN MISSED', '05 · THE 4AT', '06 · ACT ON IT', '07 · SUPPORT AND PREVENT', '08 · SUMMARY'];
+const HEADING = ['An acute disturbance of attention and awareness', 'Nearly 1 in 4 older patients on medical wards', 'Linked to serious harm', 'About 2 in 3 cases are not recognised', 'The 4AT: a rapid test for delirium', 'A positive result needs action', 'Support the person', ''];
+const SOURCE = [
+  'Subtypes: GMRC, BMC Med 2019 (58.6% hypoactive). Mistaken for depression: Farrell & Ganzini, Arch Intern Med 1995.',
+  'Wu CR et al., Int J Nurs Stud 2025 · 35 studies, 12,097 patients.',
+  'Witlox J et al., JAMA 2010 (meta-analysis, adjusted) · GMRC, BMC Med 2019 · Sillner AY et al., Clin Geriatr Med 2019.',
+  'Geriatric Medicine Research Collaborative, BMC Med 2019 · 1,507 patients aged 65+ in 45 UK hospitals.',
+  'Tieges Z et al., Age Ageing 2021 (meta-analysis) · Shenkin SD et al., BMC Med 2019.',
+  'Inouye SK et al., Lancet 2014 · Wilson JE et al., Nat Rev Dis Primers 2020 · Marcantonio ER, N Engl J Med 2017.',
+  'Burton JK et al., Cochrane 2021 (multicomponent care) · Burry L et al., Cochrane 2018 (antipsychotics).',
+  '',
+];
+
+/* ---------- maths and helpers ---------- */
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, p) => a + (b - a) * p;
+const E = {
+  lin: x => x, inC: x => x * x * x, outC: x => 1 - Math.pow(1 - x, 3), outQ: x => 1 - (1 - x) * (1 - x),
+  io: x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2,
+  outQuint: x => 1 - Math.pow(1 - x, 5),
+};
+const P = (t, a, b, e = E.lin) => e(clamp((t - a) / (b - a)));
+const NS = 'http://www.w3.org/2000/svg';
+const $ = id => document.getElementById(id);
+const r2 = v => Math.round(v * 100) / 100;
+function mk(tag, attrs, parent, text) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+function O(el, o) {
+  if (!(o > .003)) { if (el.style.display !== 'none') el.style.display = 'none'; return false; }
+  if (el.style.display === 'none') el.style.display = '';
+  el.style.opacity = o >= .997 ? '' : String(r2(o));
+  return true;
+}
+function T(el, x = 0, y = 0, s = 1) { el.setAttribute('transform', `translate(${r2(x)} ${r2(y)})${s !== 1 ? ` scale(${r2(s)})` : ''}`); }
+const D = (el, p) => { el.style.strokeDashoffset = String(Math.round((1 - clamp(p)) * 1000) / 1000); };
+const W = (el, w) => el.setAttribute('width', String(r2(Math.max(0, w))));
+/* rise-in: opacity and a small upward slide, starting at time a */
+function rise(el, t, a, dur = .6, dy = 14, x = 0) {
+  const p = P(t, a, a + dur, E.outC);
+  if (O(el, p)) T(el, x, dy * (1 - p));
+  return p;
+}
+const clipById = {};
+TL.clips.forEach(c => { clipById[c.id] = c; });
+const C = id => clipById[id];
+function Wd(id, word, nth = 0) {
+  const hits = C(id).words.filter(w => w[0].toLowerCase().replace(/[^a-z0-9'-]/g, '') === word.toLowerCase());
+  return (hits[nth] || hits[0] || [0, C(id).start])[1];
+}
+const chapterAt = t => { let i = 0; for (let k = 0; k < CH.length; k++) if (t >= CH[k].start) i = k; return i; };
+const chEnd = i => (i < CH.length - 1 ? CH[i + 1].start : DUR);
+
+/* =========================================================
+   Build the scene
+   ========================================================= */
+const G = {};
+document.querySelectorAll('#scene [id]').forEach(e => { G[e.id] = e; });
+
+/* title card: an attention trace that starts steady and becomes erratic */
+(() => {
+  let d = '';
+  for (let i = 0; i <= 240; i++) {
+    const x = 1060 + i * (740 / 240), k = i / 240;
+    const amp = 8 + 70 * Math.pow(k, 1.6) * (0.55 + 0.45 * Math.sin(i * 0.37) * Math.sin(i * 0.11));
+    const y = 560 + amp * Math.sin(i * 0.42 + Math.sin(i * 0.07) * 2);
+    d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+  }
+  G.t0trace.setAttribute('d', d);
+})();
+
+/* headings, eyebrows and source lines */
+const eyebrows = EYEBROW.map(s => mk('text', { class: 'eyebrow', x: 120, y: 128 }, G.eyebrows, s));
+const headings = HEADING.map(s => mk('text', { class: 'h1', x: 118, y: 208 }, G.headings, s));
+const sources = SOURCE.map(s => mk('text', { class: 'src', x: 120, y: 884 }, G.sources, s ? 'Sources: ' + s : ''));
+[...eyebrows, ...headings, ...sources].forEach(e => { e.style.display = 'none'; });
+
+/* 1: what it is */
+function row(parent, y, icon, title, sub, color = '#3CC2B4') {
+  const g = mk('g', {}, parent);
+  mk('use', { href: '#' + icon, x: 1060, y: y - 44, width: 64, height: 64, style: `color:${color}` }, g);
+  mk('text', { class: 't34 b', x: 1150, y: y - 4 }, g, title);
+  if (sub) mk('text', { class: 't30 muted', x: 1150, y: y + 38 }, g, sub);
+  g.style.display = 'none';
+  return g;
+}
+const whatRows = [
+  row(G.whatRows, 360, 'i-cross', 'Physical cause', 'Illness, surgery or medication'),
+  row(G.whatRows, 510, 'i-clock', 'Acute onset', 'Develops over hours to days'),
+  row(G.whatRows, 660, 'i-wave', 'Fluctuates', 'Severity varies during the day'),
+];
+const typeHead = mk('text', { class: 't26 b muted', x: 1060, y: 300 }, G.typeRows, 'Presentations');
+const hypoBand = mk('rect', { x: 1040, y: 452, width: 780, height: 132, rx: 14, fill: '#F2B544', 'fill-opacity': '.12' }, G.typeRows);
+const typeRows = [
+  row(G.typeRows, 400, 'i-bolt', 'Hyperactive', 'Agitated, restless', '#A9BACD'),
+  row(G.typeRows, 532, 'i-moon', 'Hypoactive', 'Quiet, drowsy, withdrawn', '#F2B544'),
+  row(G.typeRows, 664, 'i-wave', 'Mixed', 'Features of both', '#A9BACD'),
+];
+const hypoTag = mk('g', {}, G.typeRows);
+mk('rect', { x: 1600, y: 474, width: 196, height: 40, rx: 20, fill: '#F2B544' }, hypoTag);
+mk('text', { class: 't22 b', x: 1698, y: 501, 'text-anchor': 'middle', style: 'fill:#1A1405' }, hypoTag, 'Most common');
+const mistaken = mk('text', { class: 'it amber', x: 1060, y: 790, style: 'font-size:36px' }, G.typeRows, 'Easily mistaken for tiredness or depression');
+
+/* 2: waffle of 100 people, 24 highlighted (23.6%) */
+const waffle = [];
+for (let i = 0; i < 100; i++) {
+  const r = Math.floor(i / 10), c = i % 10;
+  waffle.push(mk('use', { href: '#person', x: c * 52, y: r * 52, width: 40, height: 40, fill: '#2A4260' }, G.waffle));
+}
+
+/* 3: forest plot on a log scale, plus outcome tiles */
+const FX0 = 560, FW = 500, LO = Math.log(0.5), HI = Math.log(5);
+const fx = v => FX0 + (Math.log(v) - LO) / (HI - LO) * FW;
+const fAxis = mk('g', {}, G.forest);
+mk('path', { d: `M${FX0} 600H${FX0 + FW}`, stroke: '#4A6380', 'stroke-width': 2 }, fAxis);
+[0.5, 1, 2, 4].forEach(v => {
+  mk('path', { d: `M${fx(v)} 600V612`, stroke: '#4A6380', 'stroke-width': 2 }, fAxis);
+  mk('text', { class: 't22 faint', x: fx(v), y: 640, 'text-anchor': 'middle' }, fAxis, String(v));
+});
+mk('path', { d: `M${fx(1)} 340V600`, stroke: '#7B92AD', 'stroke-width': 2, 'stroke-dasharray': '6 8' }, fAxis);
+mk('text', { class: 't22 faint', x: fx(1) - 14, y: 676, 'text-anchor': 'end' }, fAxis, 'lower risk');
+mk('text', { class: 't22 faint', x: fx(1) + 14, y: 676 }, fAxis, 'higher risk');
+function fRow(y, label, stat, est, lo, hi) {
+  const g = mk('g', {}, G.forest);
+  mk('text', { class: 't34 b', x: 120, y: y + 2 }, g, label);
+  mk('text', { class: 't26 muted', x: 120, y: y + 40 }, g, stat);
+  const ci = mk('path', { class: 'draw', pathLength: 1, d: `M${fx(lo)} ${y}H${fx(hi)}`, stroke: '#F07A68', 'stroke-width': 5, 'stroke-linecap': 'round', fill: 'none' }, g);
+  const pt = mk('rect', { x: -13, y: -13, width: 26, height: 26, rx: 3, fill: '#F07A68' }, g);
+  g.style.display = 'none';
+  return { g, ci, pt, x: fx(est), y };
+}
+const fDeath = fRow(420, 'Death', 'HR 1.95 (95% CI 1.51–2.52)', 1.95, 1.51, 2.52);
+const fCare = fRow(530, 'Long-term care', 'OR 2.41 (95% CI 1.77–3.29)', 2.41, 1.77, 3.29);
+function tile(y, icon, title, sub) {
+  const g = mk('g', {}, G.harmTiles);
+  mk('rect', { class: 'card', x: 1220, y: y, width: 580, height: 118, rx: 14 }, g);
+  mk('use', { href: '#' + icon, x: 1250, y: y + 28, width: 60, height: 60, style: 'color:#F07A68' }, g);
+  mk('text', { class: 't34 b', x: 1336, y: y + 54 }, g, title);
+  mk('text', { class: 't26 muted', x: 1336, y: y + 92 }, g, sub);
+  g.style.display = 'none';
+  return g;
+}
+const tFalls = tile(290, 'i-fall', 'Falls', 'More falls in hospital');
+const tStay = tile(430, 'i-cal', 'Longer stays', '+3.45 days on average');
+const tDem = tile(570, 'i-brain', 'Later dementia', 'Higher risk of new dementia');
+
+/* 5: 4AT form rows */
+const FORM = [
+  ['Alertness', 'Clearly abnormal: drowsy or agitated', '0 or 4'],
+  ['AMT4', 'Age, date of birth, place, current year', '0 – 2'],
+  ['Attention', 'Months of the year backwards', '0 – 2'],
+  ['Acute change or fluctuating course', 'In alertness, cognition or other mental function', '0 or 4'],
+];
+const formRows = FORM.map(([title, sub, score], i) => {
+  const y = 356 + i * 104;
+  const g = mk('g', {}, G.formRows);
+  const hl = mk('rect', { x: 132, y: y + 4, width: 936, height: 96, rx: 10, fill: '#3CC2B4', 'fill-opacity': '0' }, g);
+  const bar = mk('rect', { x: 132, y: y + 4, width: 6, height: 96, rx: 3, fill: '#3CC2B4', opacity: 0 }, g);
+  const dot = mk('circle', { cx: 184, cy: y + 52, r: 22, fill: '#1A2E47', stroke: '#3CC2B4', 'stroke-width': 2 }, g);
+  const num = mk('text', { class: 'serif', x: 184, y: y + 62, 'text-anchor': 'middle', style: 'font-size:28px' }, g, String(i + 1));
+  mk('text', { class: 't30 b', x: 230, y: y + 44 }, g, title);
+  mk('text', { class: 't22 muted', x: 230, y: y + 78 }, g, sub);
+  mk('text', { class: 'serif', x: 1044, y: y + 62, 'text-anchor': 'end', style: 'font-size:32px' }, g, score);
+  return { hl, bar, dot, num };
+});
+
+/* 6: causes checklist */
+const CHECKS = [['medicines', 'Medicines', 'i-pill'], ['infection', 'Infection', 'i-germ'], ['pain', 'Pain', 'i-bolt'], ['dehydration', 'Dehydration', 'i-drop'], ['bladder', 'Bladder and bowels', 'i-wc'], ['metabolic', 'Metabolic disturbance', 'i-flask']];
+const checks = CHECKS.map(([w, label, icon], i) => {
+  const x = 800 + (i % 2) * 510, y = 300 + Math.floor(i / 2) * 150;
+  const g = mk('g', {}, G.checks);
+  mk('rect', { class: 'card', x, y, width: 490, height: 120, rx: 14 }, g);
+  const box = mk('rect', { x: x + 26, y: y + 40, width: 40, height: 40, rx: 8, fill: 'none', stroke: '#7B92AD', 'stroke-width': 2.5 }, g);
+  const tick = mk('path', { class: 'draw', pathLength: 1, d: `M${x + 34} ${y + 61}L${x + 44} ${y + 71}L${x + 60} ${y + 50}`, fill: 'none', stroke: '#3CC2B4', 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+  mk('use', { href: '#' + icon, x: x + 86, y: y + 32, width: 56, height: 56, style: 'color:#A9BACD' }, g);
+  mk('text', { class: 'b', x: x + 156, y: y + 70, style: 'font-size:29px' }, g, label);
+  return { g, box, tick, word: w };
+});
+
+/* 7: support tiles */
+const SUPPORT = [['glasses', 'Glasses and', 'hearing aids', 'i-glasses'], ['drinks', 'Drinks', '', 'i-cup'], ['sleep', 'Sleep', '', 'i-moon'], ['mobility', 'Mobility', '', 'i-walk'], ['familiar', 'Familiar', 'faces', 'i-people']];
+const supportTiles = SUPPORT.map(([w, l1, l2, icon], i) => {
+  const x = 120 + i * 342;
+  const g = mk('g', {}, G.supportTiles);
+  mk('rect', { class: 'card', x, y: 262, width: 312, height: 220, rx: 16 }, g);
+  mk('use', { href: '#' + icon, x: x + 124, y: 292, width: 64, height: 64, style: 'color:#3CC2B4' }, g);
+  mk('text', { class: 't30 b', x: x + 156, y: 406, 'text-anchor': 'middle' }, g, l1);
+  if (l2) mk('text', { class: 't30 b', x: x + 156, y: 444, 'text-anchor': 'middle' }, g, l2);
+  g.style.display = 'none';
+  return { g, word: w };
+});
+
+/* 8: nothing to build */
+
+/* captions: split each narration clip into cues of at most two lines, timed by word onsets */
+const capLines = [G.capL1, G.capL2];
+let CUES = [];
+function buildCues() {
+  const m = G.measure, maxW = 1420;
+  const width = s => { m.textContent = s; return m.getComputedTextLength(); };
+  const punct = tok => /[.,;:]$/.test(tok);
+  /* one line if it fits; otherwise the most even two-line split, preferring a break after punctuation */
+  const balance = toks => {
+    const full = toks.join(' ');
+    if (width(full) <= maxW) return [full];
+    let best = null;
+    for (let k = 1; k < toks.length; k++) {
+      const a = toks.slice(0, k).join(' '), b = toks.slice(k).join(' ');
+      const wa = width(a), wb = width(b);
+      if (wa > maxW || wb > maxW) continue;
+      const score = Math.max(wa, wb) - (punct(toks[k - 1]) ? 90 : 0);
+      if (!best || score < best.score) best = { score, lines: [a, b] };
+    }
+    return best ? best.lines : null;
+  };
+  CUES = [];
+  TL.clips.forEach((c, ci) => {
+    const toks = c.cap.split(/\s+/), times = c.words.map(w => w[1]);
+    const next = TL.clips[ci + 1];
+    const hardEnd = next ? Math.min(next.start, c.end + 0.7) : c.end + 1.2;
+    const chunks = [];
+    let a = 0;
+    while (a < toks.length) {
+      let b = toks.length;
+      while (b > a + 1 && !balance(toks.slice(a, b))) b--;
+      if (b < toks.length) for (let k = b; k > a + 3 && k > b - 6; k--) if (punct(toks[k - 1])) { b = k; break; }
+      chunks.push([a, b]);
+      a = b;
+    }
+    chunks.forEach(([x, y], k) => {
+      CUES.push({ start: k === 0 ? c.start : (times[x] ?? c.start), end: k < chunks.length - 1 ? (times[chunks[k + 1][0]] ?? c.end) : hardEnd, lines: balance(toks.slice(x, y)) || [toks.slice(x, y).join(' ')] });
+    });
+  });
+}
+
+/* =========================================================
+   Render: everything reads only t
+   ========================================================= */
+let captionsOn = true;
+const narrowQ = window.matchMedia ? matchMedia('(max-width: 700px)') : { matches: false };
+const extCap = $('extCap');
+let extText = null;
+function setExt(s) { if (s !== extText) { extText = s; extCap.textContent = s; } }
+function renderCaptions(t) {
+  const q = captionsOn ? CUES.find(c => t >= c.start - 0.05 && t < c.end) : null;
+  const outside = !/[?&]capture\b/.test(location.search) && narrowQ.matches;
+  extCap.hidden = !captionsOn;
+  if (!q) { O(G.capG, 0); setExt(''); return; }
+  if (outside) { O(G.capG, 0); setExt(q.lines.join(' ')); return; }
+  setExt('');
+  O(G.capG, 1);
+  const two = q.lines.length > 1;
+  G.capL1.textContent = q.lines[0];
+  G.capL2.textContent = two ? q.lines[1] : '';
+  if (q.w == null) q.w = Math.max(...q.lines.map(s => { G.measure.textContent = s; return G.measure.getComputedTextLength(); }));
+  const w = q.w;
+  const h = two ? 116 : 66, top = 1040 - h;
+  G.capBox.setAttribute('x', r2(960 - w / 2 - 28)); G.capBox.setAttribute('y', top);
+  G.capBox.setAttribute('width', r2(w + 56)); G.capBox.setAttribute('height', h);
+  G.capL1.setAttribute('y', top + 47); G.capL2.setAttribute('y', top + 97);
+}
+
+/* each chapter scene fades in at its start and out as the next begins */
+function sceneAlpha(t, i) {
+  const a = i < 0 ? 0 : CH[i].start, b = i < 0 ? CH[0].start : chEnd(i);
+  return P(t, a, a + .5, E.outC) * (1 - P(t, b - .2, b + .25));
+}
+function renderChrome(t) {
+  const ci = chapterAt(t), title = t < CH[0].start + .1;
+  eyebrows.forEach((e, i) => { const a = sceneAlpha(t, i); if (O(e, a)) T(e, 0, 8 * (1 - P(t, CH[i].start, CH[i].start + .5, E.outC))); });
+  headings.forEach((h, i) => {
+    if (!HEADING[i]) return;
+    const firstVoice = CH[i].voice;
+    const a = P(t, Math.max(CH[i].start + .1, firstVoice - .2), firstVoice + .5, E.outC) * (1 - P(t, chEnd(i) - .2, chEnd(i) + .25));
+    if (O(h, a)) T(h, 0, 12 * (1 - a));
+  });
+  sources.forEach((s, i) => { if (!SOURCE[i]) return; O(s, P(t, CH[i].voice + 1.5, CH[i].voice + 2.3) * (1 - P(t, chEnd(i) - .2, chEnd(i) + .2))); });
+  if (O(G.chCount, title ? 0 : P(t, CH[0].start, CH[0].start + .6))) {
+    const s = `${String(ci + 1).padStart(2, '0')} / 08`;
+    if (G.chCount.textContent !== s) G.chCount.textContent = s;
+  }
+  W(G.progress, 1920 * t / DUR);
+}
+
+function renderTitle(t) {
+  const out = 1 - P(t, CH[0].start - .2, CH[0].start + .35);
+  if (!O(G.s0, out)) return;
+  D(G.t0rule, P(t, .2, 1.0, E.outC));
+  D(G.t0trace, P(t, .4, 2.4, E.io));
+}
+
+function renderS1(t) {
+  if (!O(G.s1, sceneAlpha(t, 0))) return;
+  const s = CH[0].start;
+  const bp = P(t, s + .1, s + .8, E.outC);
+  G.bedScene.setAttribute('transform', `translate(${r2(560 - 30 * (1 - bp))} 816)`);
+  G.bedScene.style.opacity = String(r2(bp));
+  const agitated = t >= C('1c').start && t < Wd('1c', 'more');
+  const drowsy = t >= Wd('1c', 'more');
+  O(G.ptAgit, agitated ? 0.55 + 0.45 * Math.abs(Math.sin(t * 9)) : 0);
+  const jitter = agitated ? Math.sin(t * 17) * 3 : 0;
+  const tilt = drowsy ? 7 * P(t, Wd('1c', 'more'), Wd('1c', 'more') + .8, E.io) : 0;
+  G.ptHead.setAttribute('transform', `translate(-236 -276) rotate(${r2(jitter + tilt)})`);
+  const shut = drowsy || (t % 4.1) < .14;
+  O(G.ptEyeOpen, shut ? 0 : 1); O(G.ptEyeShut, shut ? 1 : 0);
+  /* three features, then the three presentations */
+  const tType = C('1c').start;
+  const featOut = 1 - P(t, tType - .1, tType + .35);
+  [Wd('1a', 'caused'), C('1b').start, Wd('1b', 'fluctuates')].forEach((a, i) => {
+    const p = P(t, a - .15, a + .45, E.outC) * featOut;
+    if (O(whatRows[i], p)) T(whatRows[i], 22 * (1 - Math.min(1, P(t, a - .15, a + .45, E.outC))), 0);
+  });
+  const typeIn = P(t, tType + .1, tType + .6, E.outC);
+  O(typeHead, typeIn);
+  const tHypo = Wd('1c', 'more');
+  [tType + .15, tHypo - .1, tHypo + .7].forEach((a, i) => {
+    const p = P(t, a, a + .5, E.outC);
+    if (O(typeRows[i], p)) T(typeRows[i], 22 * (1 - p), 0);
+  });
+  O(hypoBand, P(t, tHypo, tHypo + .5));
+  O(hypoTag, P(t, tHypo + .3, tHypo + .8));
+  O(mistaken, P(t, Wd('1c', 'easily') - .1, Wd('1c', 'easily') + .5));
+}
+
+function renderS2(t) {
+  if (!O(G.s2, sceneAlpha(t, 1))) return;
+  const s = CH[1].start, n = P(t, s + .35, s + 1.7, E.outQuint);
+  G.bigPct.textContent = (23.6 * n).toFixed(1) + '%';
+  O(G.pctLbl1, P(t, s + .8, s + 1.3)); O(G.pctLbl2, P(t, s + 1.0, s + 1.5));
+  const a = Wd('2a', 'nearly') - .7;
+  waffle.forEach((u, i) => {
+    const lit = i < 24 && t >= a + i * .045;
+    u.setAttribute('fill', lit ? '#F2B544' : '#2A4260');
+    u.style.opacity = String(r2(P(t, s + .1 + (i % 10) * .02 + Math.floor(i / 10) * .02, s + .5 + (i % 10) * .02 + Math.floor(i / 10) * .02)));
+  });
+  O(G.waffleKey, P(t, s + .9, s + 1.4));
+}
+
+function renderS3(t) {
+  if (!O(G.s3, sceneAlpha(t, 2))) return;
+  const a0 = C('3a').start;
+  O(G.fpTitle, P(t, a0 + .1, a0 + .6));
+  O(G.forest, 1);
+  const axisIn = P(t, a0 + .2, a0 + .8);
+  [...G.forest.children].slice(0, 1).forEach(e => O(e, axisIn));
+  [[fDeath, Wd('3b', 'twice') - .15], [fCare, Wd('3b', 'long-term') - .15]].forEach(([r, a]) => {
+    const p = P(t, a, a + .5, E.outC);
+    if (!O(r.g, p)) return;
+    D(r.ci, P(t, a + .1, a + .7, E.io));
+    const sp = P(t, a + .35, a + .7, E.outC);
+    r.pt.setAttribute('transform', `translate(${r2(r.x)} ${r.y}) scale(${r2(Math.max(.01, sp))})`);
+  });
+  [[tFalls, 'falls'], [tStay, 'longer'], [tDem, 'later']].forEach(([g, w]) => rise(g, t, Wd('3b', w) - .2, .5, 0, 0) && T(g, 24 * (1 - P(t, Wd('3b', w) - .2, Wd('3b', w) + .3, E.outC)), 0));
+  rise(G.fright, t, C('3c').start - .1, .7, 12);
+}
+
+function renderS4(t) {
+  if (!O(G.s4, sceneAlpha(t, 3))) return;
+  const a = C('4a').start + .1, b = Wd('4a', 'two') - .12;
+  const pr = P(t, a, a + .8, E.io), pm = P(t, b, b + .8, E.io);
+  const wRec = 1680 * .342;
+  W(G.barRec, wRec * pr);
+  G.barMiss.setAttribute('x', r2(120 + wRec));
+  W(G.barMiss, (1680 - wRec) * pm);
+  O(G.barRecNum, P(t, a + .6, a + 1.0)); O(G.barRecLbl, P(t, a + .7, a + 1.1));
+  O(G.barMissNum, P(t, b + .55, b + .95)); O(G.barMissLbl, P(t, b + .65, b + 1.05));
+  rise(G.screenCard, t, C('4b').start - .1, .6, 16);
+}
+
+function renderS5(t) {
+  if (!O(G.s5, sceneAlpha(t, 4))) return;
+  rise(G.form, t, C('5a').start + .3, .7, 18);
+  const on = ['5b', '5c', '5d', '5e'].map(id => C(id).start);
+  const allOff = C('5f').start - .1;
+  formRows.forEach((r, i) => {
+    const a = on[i], b = i < 3 ? on[i + 1] : allOff;
+    const active = P(t, a - .1, a + .2) * (1 - P(t, b - .1, b + .15));
+    const done = P(t, a, a + .3);
+    r.hl.setAttribute('fill-opacity', String(r2(.14 * active)));
+    r.bar.setAttribute('opacity', String(r2(active)));
+    r.dot.setAttribute('fill', done > .5 ? '#3CC2B4' : '#1A2E47');
+    r.num.style.fill = done > .5 ? '#08131F' : '#F3F6FA';
+  });
+  const tot = P(t, C('5g').start - .1, C('5g').start + .4);
+  O(G.formTotal, .35 + .65 * tot);
+  rise(G.facts, t, C('5f').start - .1, .5, 12);
+  O(G.factTrain, P(t, Wd('5f', 'needs') - .1, Wd('5f', 'needs') + .3)); O(G.factTrainT, P(t, Wd('5f', 'needs') - .1, Wd('5f', 'needs') + .3));
+  const acc = rise(G.acc, t, C('5h').start - .1, .5, 12);
+  if (acc > 0) {
+    const g1 = P(t, C('5h').start + .3, C('5h').start + 1.6, E.io);
+    W(G.sensBar, 460 * .88 * g1); W(G.specBar, 460 * .88 * g1);
+    G.sensCI.setAttribute('x', r2(1160 + 460 * .80)); W(G.sensCI, 460 * (.93 - .80) * P(t, C('5h').start + 1.4, C('5h').start + 1.9));
+    G.specCI.setAttribute('x', r2(1160 + 460 * .82)); W(G.specCI, 460 * (.92 - .82) * P(t, C('5h').start + 1.4, C('5h').start + 1.9));
+    const v = (0.88 * g1).toFixed(2);
+    G.sensVal.textContent = v; G.specVal.textContent = v;
+  }
+  O(G.when, P(t, C('5i').start - .1, C('5i').start + .3));
+  rise(G.when1, t, C('5i').start, .45, 10);
+  rise(G.when2, t, Wd('5i', 'whenever') - .1, .45, 10);
+}
+
+function renderS6(t) {
+  if (!O(G.s6, sceneAlpha(t, 5))) return;
+  rise(G.alertCard, t, C('6b').start - .15, .6, 16);
+  O(G.multi, P(t, Wd('6b', 'often') - .1, Wd('6b', 'often') + .4));
+  const a0 = Wd('6b', 'often') - .2;
+  checks.forEach((c, i) => {
+    const tw = Wd('6c', c.word);
+    const p = P(t, a0 + i * .06, a0 + .5 + i * .06, E.outC);
+    if (O(c.g, p)) T(c.g, 0, 14 * (1 - p));
+    D(c.tick, P(t, tw, tw + .3, E.outC));
+    c.box.setAttribute('stroke', t >= tw ? '#3CC2B4' : '#7B92AD');
+  });
+}
+
+function renderS7(t) {
+  if (!O(G.s7, sceneAlpha(t, 6))) return;
+  supportTiles.forEach(s => { const a = Wd('7a', s.word) - .2; const p = P(t, a, a + .5, E.outC); if (O(s.g, p)) T(s.g, 0, 16 * (1 - p)); });
+  const b0 = C('7b').start;
+  rise(G.prev, t, b0 - .1, .5, 12);
+  const scale = 600 / 20;
+  const g1 = P(t, b0 + .3, b0 + 1.2, E.io), g2 = P(t, b0 + .8, b0 + 1.8, E.io);
+  W(G.barUsual, 18.4 * scale * g1); W(G.barMulti, 10.5 * scale * g2);
+  G.valUsual.setAttribute('x', r2(470 + 18.4 * scale * g1 + 18)); O(G.valUsual, P(t, b0 + 1.0, b0 + 1.4));
+  G.valMulti.setAttribute('x', r2(470 + 10.5 * scale * g2 + 18)); O(G.valMulti, P(t, b0 + 1.6, b0 + 2.0));
+  rise(G.dont, t, C('7c').start - .1, .5, 12);
+  O(G.talkIcon, P(t, Wd('7c', 'explain') - .1, Wd('7c', 'explain') + .3)); O(G.talkT, P(t, Wd('7c', 'explain') - .1, Wd('7c', 'explain') + .3));
+}
+
+function renderS8(t) {
+  if (!O(G.s8, P(t, CH[7].start, CH[7].start + .5, E.outC))) return;
+  rise(G.sum1, t, C('8a').start - .15, .55, 16);
+  rise(G.sum2, t, C('8b').start - .15, .55, 16);
+  rise(G.sum3, t, C('8c').start - .15, .55, 16);
+  rise(G.sumUrl, t, C('8c').end + .2, .6, 10);
+}
+
+function render(t) {
+  t = clamp(t, 0, DUR);
+  renderTitle(t);
+  renderS1(t); renderS2(t); renderS3(t); renderS4(t); renderS5(t); renderS6(t); renderS7(t); renderS8(t);
+  renderChrome(t);
+  renderCaptions(t);
+}
+
+/* =========================================================
+   Player: the audio file and the picture share one clock
+   ========================================================= */
+const capture = /[?&]capture\b/.test(location.search);
+if (capture) document.documentElement.classList.add('cap');
+const stage = $('stage'), playBtn = $('playBtn'), playIcon = $('playIcon'), bigplay = $('bigplay'), bigplayLbl = $('bigplayLbl');
+const scrub = $('scrub'), track = $('track'), fill = $('fill'), thumb = $('thumb'), tNow = $('tNow');
+const speedSel = $('speed'), live = $('live'), keysPanel = $('keys'), keysBtn = $('keysBtn'), ccBtn = $('ccBtn'), muteBtn = $('muteBtn'), muteIcon = $('muteIcon');
+const ICON_PLAY = 'M8 5.5v13l11-6.5z', ICON_PAUSE = 'M7 5h4v14H7zM13 5h4v14h-4z', ICON_REPLAY = 'M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z';
+const ICON_SOUND = 'M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12', ICON_MUTED = 'M4 9h4l5-4v14l-5-4H4zM16 9l6 6M22 9l-6 6';
+let t = 0, playing = false, last = 0, raf = 0, speed = 1, lastCh = -1;
+
+const snd = capture ? null : new Audio();
+let soundOK = !!snd;
+if (snd) {
+  /* the soundtrack is embedded; a copy published next to the page is the fallback */
+  let fallbackTried = false;
+  snd.preload = 'auto';
+  snd.addEventListener('error', () => {
+    if (!fallbackTried) { fallbackTried = true; snd.src = 'delirium-in-2-minutes.mp3'; snd.load(); return; }
+    soundOK = false;
+  });
+  snd.src = window.SOUNDTRACK_URI;
+}
+function syncAudio() {
+  if (!snd || !soundOK) return;
+  try { if (Math.abs(snd.currentTime - t) > 0.05) snd.currentTime = t; } catch (e) { /* not seekable yet */ }
+}
+
+const chapterBtns = CH.map((c, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'chap';
+  b.innerHTML = '<span class="n"></span><span class="t"></span><span class="bar"><i></i></span>';
+  b.querySelector('.n').textContent = String(i + 1).padStart(2, '0');
+  b.querySelector('.t').textContent = c.title;
+  b.setAttribute('aria-label', `Chapter ${i + 1}: ${c.title}`);
+  b.addEventListener('click', () => { seek(c.start); play(); });
+  $('chapters').appendChild(b);
+  if (i) { const m = document.createElement('div'); m.className = 'mark'; m.style.left = (c.start / DUR * 100) + '%'; track.appendChild(m); }
+  return b;
+});
+const tr = $('transcript');
+CH.forEach((c, i) => {
+  const li = document.createElement('li');
+  li.innerHTML = '<b></b> <span class="c"></span><span class="src"></span>';
+  li.querySelector('b').textContent = c.title + '.';
+  li.querySelector('.c').textContent = TL.clips.filter(k => k.ch === i).map(k => k.cap).join(' ');
+  li.querySelector('.src').textContent = c.src;
+  tr.appendChild(li);
+});
+
+const fmt = s => { const m = Math.floor(s / 60), r = s - m * 60; return `${m}:${r.toFixed(1).padStart(4, '0')}`; };
+function updateUI() {
+  const f = t / DUR;
+  fill.style.width = (f * 100) + '%';
+  thumb.style.left = (f * 100) + '%';
+  tNow.textContent = fmt(t);
+  const ci = chapterAt(t);
+  scrub.setAttribute('aria-valuenow', t.toFixed(1));
+  scrub.setAttribute('aria-valuetext', `${t.toFixed(1)} seconds, chapter ${ci + 1}: ${CH[ci].title}`);
+  const ended = t >= DUR - 1e-6;
+  playIcon.setAttribute('d', playing ? ICON_PAUSE : ended ? ICON_REPLAY : ICON_PLAY);
+  playBtn.setAttribute('aria-label', playing ? 'Pause' : ended ? 'Replay' : 'Play');
+  bigplay.hidden = playing || !(t < 1e-6 || ended);
+  bigplayLbl.textContent = ended ? 'Replay' : 'Play with sound · 2:00';
+  chapterBtns.forEach((b, i) => {
+    if (i === ci) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    b.querySelector('i').style.width = (clamp((t - CH[i].start) / (chEnd(i) - CH[i].start)) * 100) + '%';
+  });
+  if (ci !== lastCh) { lastCh = ci; if (playing && !captionsOn) live.textContent = `Chapter ${ci + 1} of 8: ${CH[ci].title}.`; }
+}
+function seek(nt) { t = clamp(nt, 0, DUR); syncAudio(); render(t); updateUI(); }
+function loop(ts) {
+  const dt = Math.min(.25, (ts - last) / 1000); last = ts;
+  t += dt * speed;
+  if (snd && soundOK && !snd.paused && !snd.seeking && snd.readyState >= 2) {
+    const drift = snd.currentTime - t;
+    if (Math.abs(drift) > .25) t = snd.currentTime; else t += drift * .1;
+  }
+  if (t >= DUR) { t = DUR; playing = false; if (snd) snd.pause(); render(t); updateUI(); return; }
+  render(t); updateUI();
+  raf = requestAnimationFrame(loop);
+}
+function play() {
+  if (playing) return;
+  if (t >= DUR - 1e-6) t = 0;
+  playing = true; last = performance.now();
+  if (snd && soundOK) {
+    syncAudio();
+    snd.playbackRate = speed;
+    const pr = snd.play();
+    if (pr && pr.catch) pr.catch(() => { soundOK = false; });
+  }
+  cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+  updateUI();
+}
+function pause() { playing = false; cancelAnimationFrame(raf); if (snd) snd.pause(); updateUI(); }
+const toggle = () => (playing ? pause() : play());
+function setSpeed(v) { speed = v; speedSel.value = String(v); if (snd) snd.playbackRate = v; }
+function stepSpeed(dir) { const opts = [...speedSel.options].map(o => +o.value); setSpeed(opts[clamp(opts.indexOf(speed) + dir, 0, opts.length - 1)]); }
+function setCaptions(on) {
+  captionsOn = on; ccBtn.setAttribute('aria-pressed', String(on));
+  try { localStorage.setItem('delirium2-cc', on ? '1' : '0'); } catch (e) { /* storage unavailable */ }
+  render(t);
+}
+function setMuted(m) {
+  if (snd) snd.muted = m;
+  muteBtn.setAttribute('aria-pressed', String(m));
+  muteBtn.setAttribute('aria-label', m ? 'Unmute' : 'Mute');
+  muteIcon.setAttribute('d', m ? ICON_MUTED : ICON_SOUND);
+}
+function fullscreen() {
+  try {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    else if (stage.requestFullscreen) stage.requestFullscreen().catch(() => {});
+  } catch (e) { /* not available */ }
+}
+function toggleKeys(force) {
+  const show = force === undefined ? keysPanel.hidden : force;
+  keysPanel.hidden = !show; keysBtn.setAttribute('aria-expanded', String(show));
+}
+
+playBtn.addEventListener('click', toggle);
+bigplay.addEventListener('click', e => { e.stopPropagation(); play(); });
+stage.addEventListener('click', toggle);
+speedSel.addEventListener('change', () => setSpeed(+speedSel.value));
+ccBtn.addEventListener('click', () => setCaptions(!captionsOn));
+muteBtn.addEventListener('click', () => setMuted(!(snd && snd.muted)));
+$('fsBtn').addEventListener('click', fullscreen);
+keysBtn.addEventListener('click', () => toggleKeys());
+
+let dragging = false, resume = false;
+function seekFromPointer(e) { const r = track.getBoundingClientRect(); seek((e.clientX - r.left) / r.width * DUR); }
+scrub.addEventListener('pointerdown', e => { dragging = true; resume = playing; pause(); try { scrub.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ } seekFromPointer(e); });
+scrub.addEventListener('pointermove', e => { if (dragging) seekFromPointer(e); });
+const endDrag = () => { if (!dragging) return; dragging = false; if (resume && t < DUR) play(); };
+scrub.addEventListener('pointerup', endDrag);
+scrub.addEventListener('pointercancel', endDrag);
+
+document.addEventListener('keydown', e => {
+  if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+  const tag = (e.target && e.target.tagName || '').toLowerCase();
+  if (tag === 'select' || tag === 'input' || tag === 'textarea') return;
+  const k = e.key, ci = chapterAt(t);
+  const frame = n => { pause(); seek(Math.round(t * FPS + n) / FPS); };
+  let handled = true;
+  if (k === ' ') { if (tag === 'button' || tag === 'summary') return; toggle(); }
+  else if (k === 'k' || k === 'K') toggle();
+  else if (k === 'ArrowLeft') seek(t - (e.shiftKey ? 1 : 5));
+  else if (k === 'ArrowRight') seek(t + (e.shiftKey ? 1 : 5));
+  else if (k === ',') frame(-1);
+  else if (k === '.') frame(1);
+  else if (k.length === 1 && k >= '1' && k <= '8') seek(CH[+k - 1].start);
+  else if (k === 'n' || k === 'N') seek(ci < CH.length - 1 ? CH[ci + 1].start : DUR);
+  else if (k === 'p' || k === 'P') seek(t - CH[ci].start > 1.5 || ci === 0 ? CH[ci].start : CH[ci - 1].start);
+  else if (k === 'c' || k === 'C') setCaptions(!captionsOn);
+  else if (k === 'm' || k === 'M') setMuted(!(snd && snd.muted));
+  else if (k === '[') stepSpeed(-1);
+  else if (k === ']') stepSpeed(1);
+  else if (k === 'Home' || k === '0') seek(0);
+  else if (k === 'End') seek(DUR);
+  else if (k === 'f' || k === 'F') fullscreen();
+  else if (k === '?') toggleKeys();
+  else if (k === 'Escape' && !keysPanel.hidden) toggleKeys(false);
+  else handled = false;
+  if (handled) e.preventDefault();
+});
+
+if (narrowQ.addEventListener) narrowQ.addEventListener('change', () => render(t));
+window.__seek = s => { pause(); seek(s); };
+window.__state = () => ({ t, audio: snd ? snd.currentTime : null, soundOK, playing });
+function layoutTitle() {
+  let x = 120;
+  [G.t0w1, G.t0w2, G.t0w3].forEach(w => { w.setAttribute('x', r2(x)); x += w.getComputedTextLength() + 22; });
+}
+function start() {
+  layoutTitle();
+  try { if (localStorage.getItem('delirium2-cc') === '0' && !capture) captionsOn = false; } catch (e) { /* storage unavailable */ }
+  ccBtn.setAttribute('aria-pressed', String(captionsOn));
+  buildCues();
+  const m = /^#ch([1-8])$/.exec(location.hash || '');
+  seek(m ? CH[+m[1] - 1].start : 0);
+  window.__ready = true;
+}
+const fontLoads = document.fonts ? Promise.all(['600 60px "Source Serif 4"', 'italic 400 40px "Source Serif 4"', '400 38px "Atkinson Hyperlegible Next"', '700 30px "Atkinson Hyperlegible Next"'].map(f => document.fonts.load(f))) : Promise.resolve();
+Promise.race([fontLoads, new Promise(r => setTimeout(r, 2000))]).then(start, start);
+})();
+</script>
+</body>
+</html>

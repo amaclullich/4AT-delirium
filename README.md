@@ -61,7 +61,18 @@ The 4AT is freely available at: [www.the4at.com](https://www.the4at.com)
 - **Video file:** `delirium-in-45-seconds.mp4` is the same animation at 1920×1080, 30 fps, with no audio, for slides and social media
 - **Sources:** each on-screen figure is referenced under "Transcript and sources" below the player
 
-To re-render the video after editing the page, run `node tools/render-video.js` (needs Playwright with Chromium, and ffmpeg with libx264).
+To re-render the video after editing the page, run `node tools/render-video.js delirium-in-45-seconds.html 45 delirium-in-45-seconds.mp4` (needs Playwright with Chromium, and ffmpeg with libx264).
+
+## Delirium in Two Minutes
+
+`delirium-in-2-minutes.html` is a narrated two-minute explainer in a more formal style, for teaching sessions, induction and sharing with colleagues. It covers what delirium is, how common and serious it is, how often it is missed, how to test for it with the 4AT, what to do after a positive result, and prevention. Open the file in a browser; it works offline, with sound.
+
+- **Eight chapters:** what it is, how common, why it matters, often missed, the 4AT, act on it, support and prevent, summary
+- **Sound:** narration with a synthetic British English voice (Kokoro text-to-speech), plus a quiet synthesised score and sound cues, all generated in code and mastered to -16 LUFS
+- **Evidence on screen:** each chart shows the figures from the cited study (prevalence, a forest plot of mortality and long-term care, recognition rates, 4AT accuracy, the Cochrane prevention result) with the source beneath it
+- **Player:** captions on by default (shown under the video on small screens), mute, speed, chapters, full screen and keyboard shortcuts (press `?`)
+- **Video file:** `delirium-in-2-minutes.mp4` is 1920×1080, 30 fps, with sound and burned-in captions
+- **Rebuilding:** `tools/two-minute/README.md` explains how to regenerate the narration, soundtrack, page and video after changing the script
 
 ---
 
